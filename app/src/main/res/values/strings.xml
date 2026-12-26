@@ -1,0 +1,642 @@
+<resources>
+    <string name="app_name">Ring Sizer</string>
+
+    <!-- Size systems -->
+    <string name="size_system_us">US</string>
+    <string name="size_system_us_full">US and Canada</string>
+    <string name="size_system_uk">UK</string>
+    <string name="size_system_uk_full">UK and Australia</string>
+    <string name="size_system_eu">EU</string>
+    <string name="size_system_eu_full">EU / ISO</string>
+    <string name="size_system_jp">JP</string>
+    <string name="size_system_jp_full">Japan</string>
+
+    <!-- Band widths -->
+    <string name="band_width_narrow">Under 6 mm</string>
+    <string name="band_width_medium">6 to 7.9 mm</string>
+    <string name="band_width_wide">8 mm or more</string>
+
+    <!-- Onboarding error dialog -->
+    <string name="onboarding_error_title">Something went wrong</string>
+    <string name="onboarding_error_body">We couldn\'t save your progress. Please try again.</string>
+    <string name="onboarding_error_dismiss">OK</string>
+
+    <!-- Measuring methods -->
+    <string name="method_match_ring">Match a ring</string>
+    <string name="method_paper_strip">Paper strip</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Notifications</string>
+    <string name="notification_channel_description">Updates from Ring Sizer</string>
+
+    <!-- Hands -->
+    <string name="hand_right">Right</string>
+    <string name="hand_left">Left</string>
+
+    <!-- Fingers -->
+    <string name="finger_thumb">Thumb</string>
+    <string name="finger_index">Index</string>
+    <string name="finger_middle">Middle</string>
+    <string name="finger_ring">Ring</string>
+    <string name="finger_little">Little</string>
+
+    <!-- Calibration references -->
+    <string name="ref_payment_card">Payment card</string>
+    <string name="ref_us_quarter">US quarter</string>
+    <string name="ref_euro_1">Euro 1 coin</string>
+    <string name="ref_uk_1_pound">UK £1 coin</string>
+    <string name="ref_aud_1">Australian $1 coin</string>
+    <string name="ref_cad_1">Canadian $1 coin</string>
+    <string name="ref_known_object">Known object</string>
+
+    <!-- Units -->
+    <string name="unit_mm">mm</string>
+    <string name="unit_in">in</string>
+
+    <!-- Calibration status badge -->
+    <string name="status_calibrated">Calibrated</string>
+    <string name="status_estimated">Estimated</string>
+
+    <!-- Onboarding: 4-page pager -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_calibrate_now">Calibrate now</string>
+    <string name="onboarding_skip_for_now">Skip for now</string>
+
+    <string name="onboarding_p1_title">Find your\nring size.</string>
+    <string name="onboarding_p1_body">Match a ring or wrap a strip of paper.</string>
+    <string name="onboarding_p1_measure">17.3 mm</string>
+
+    <string name="onboarding_p2_title">Use whatever\nyou have.</string>
+    <string name="onboarding_p2_body">Match a ring you own on the screen, or wrap a strip of paper around your finger.</string>
+    <string name="onboarding_p2_left_label">Match a ring</string>
+    <string name="onboarding_p2_right_label">Paper strip</string>
+
+    <string name="onboarding_p3_title">Calibrate once\nfor accuracy.</string>
+    <string name="onboarding_p3_body">Every screen is slightly different. A payment card or coin makes your results accurate.</string>
+    <string name="onboarding_p3_width">85.6 mm</string>
+    <string name="onboarding_p3_estimated">Estimated ±1.0</string>
+    <string name="onboarding_p3_calibrated">Calibrated ±0.3</string>
+
+    <string name="onboarding_p4_title">Free, with nothing\nto sign up for.</string>
+    <string name="onboarding_p4_body">No ads, no account. Your sizes stay on your phone. Anonymous usage data helps us improve the app.</string>
+    <string name="onboarding_p4_caution">Sizes are estimates, so confirm with a physical gauge before buying.</string>
+
+    <!-- Home -->
+    <string name="home_menu_cd">Menu, opens Settings</string>
+    <string name="home_banner_not_calibrated_title">Not calibrated</string>
+    <string name="home_banner_not_calibrated_body">Calibrate once for ±0.3 mm accuracy.</string>
+    <string name="home_banner_estimated_title">Results are estimated</string>
+    <string name="home_banner_estimated_body">Calibrate to improve accuracy.</string>
+    <string name="home_banner_cta_calibrate">Calibrate</string>
+
+    <string name="home_hero_your_size">Your size</string>
+    <string name="home_hero_latest_size">Latest size</string>
+    <string name="home_hero_welcome">Welcome</string>
+    <string name="home_hero_welcome_title">Find your\nring size.</string>
+    <string name="home_hero_welcome_sub">About 2 minutes.</string>
+    <string name="home_hero_calibrated_fmt">Calibrated, ±%1$s mm</string>
+    <string name="home_hero_estimated_fmt">Estimated, ±%1$s mm</string>
+    <string name="home_hero_sub_fmt">%1$s · %2$s</string>
+
+    <string name="home_section_measure">Measure</string>
+    <string name="home_measure_match_title">Match a ring</string>
+    <string name="home_measure_match_desc">Place a ring on the screen</string>
+    <string name="home_measure_strip_title">Paper strip</string>
+    <string name="home_measure_strip_desc">No ring? Use paper</string>
+    <string name="home_error_retry">Try again</string>
+
+    <string name="home_link_saved">Saved sizes</string>
+    <string name="home_link_gift">Gift mode</string>
+    <string name="home_link_guide">Guide and tools</string>
+
+    <string name="home_error_title">Could not load data</string>
+    <string name="home_error_fallback">Something went wrong while loading your saved sizes.</string>
+    <string name="home_error_dismiss">OK</string>
+
+    <!-- Calibration -->
+    <string name="calibration_title">Calibrate screen</string>
+    <string name="calibration_back_cd">Back</string>
+    <string name="calibration_intro">Place a payment card or coin flat against the screen, then match the outline edges exactly.</string>
+    <string name="calibration_instruction_card">Match the card width (%1$s mm)</string>
+    <string name="calibration_instruction_coin">Match the coin diameter (%1$s mm)</string>
+    <string name="calibration_instruction_custom">Enter object width, then match the edges</string>
+    <string name="calibration_custom_width_label">Object width (mm)</string>
+    <string name="calibration_custom_width_hint">e.g. 85.6</string>
+    <string name="calibration_decrease_cd">Decrease size</string>
+    <string name="calibration_increase_cd">Increase size</string>
+    <string name="calibration_verify_label">Check line: 50 mm</string>
+    <string name="calibration_px_per_mm_fmt">%1$s px/mm</string>
+    <string name="calibration_warning_range">That scale looks unusual for a phone screen. Double-check the object edges before saving.</string>
+    <string name="calibration_save">Save calibration</string>
+    <string name="calibration_reset">Reset to estimated</string>
+    <string name="calibration_error_title">Could not save calibration</string>
+    <string name="calibration_error_fallback">Something went wrong while updating your screen calibration.</string>
+    <string name="calibration_error_dismiss">OK</string>
+
+    <string name="calibration_heading_card">Match your card</string>
+    <string name="calibration_body_card">Lay a payment card flat on the screen. Drag the edge until the outline fits.</string>
+    <string name="calibration_heading_coin">Match your coin</string>
+    <string name="calibration_body_coin">Lay a coin flat on the screen. Drag the edge until the outline fits.</string>
+    <string name="calibration_heading_object">Match an object</string>
+    <string name="calibration_body_object">Enter your object width, then drag the edge until the outline fits.</string>
+    <string name="calibration_seg_card">Card</string>
+    <string name="calibration_seg_coin">Coin</string>
+    <string name="calibration_seg_object">Object</string>
+    <string name="calibration_fine_adjust">Fine adjust</string>
+    <string name="calibration_status_not_yet">Not calibrated yet</string>
+    <string name="calibration_status_done">Calibrated</string>
+    <string name="calibration_done">Done</string>
+
+    <!-- Calibration Done (#s3) -->
+    <string name="calibration_done_title">You\'re calibrated.</string>
+    <string name="calibration_done_body">Accuracy is about ±%1$s mm. You can recalibrate at any time in Settings.</string>
+    <string name="calibration_done_reference_fmt">Reference: %1$s</string>
+    <string name="calibration_done_continue">Continue</string>
+    <string name="calibration_done_recalibrate">Recalibrate</string>
+
+    <!-- Measure: Match a ring (#s5) -->
+    <string name="measure_back_cd">Back</string>
+    <string name="measure_match_title">Match a ring</string>
+    <string name="measure_match_instruction">Place the ring on the circle. Adjust until the circle matches its inside edge.</string>
+    <string name="measure_match_diameter_label">Inside diameter</string>
+    <string name="measure_decrease_cd">Decrease</string>
+    <string name="measure_increase_cd">Increase</string>
+    <string name="measure_see_result">See result</string>
+    <string name="measure_status_calibrated_fmt">Calibrated, ±%1$s mm</string>
+    <string name="measure_status_estimated_fmt">Estimated, ±%1$s mm</string>
+
+    <!-- Unlikely reading dialog -->
+    <string name="measure_unlikely_show_anyway">Show anyway</string>
+    <string name="measure_unlikely_measure_again">Measure again</string>
+
+    <!-- Measure: Paper strip steps (#s6) -->
+    <string name="measure_strip_title">Paper strip</string>
+    <string name="measure_strip_steps_heading">Measure with paper</string>
+    <string name="measure_strip_step_1">Cut a strip of thin paper about 10 mm wide and 100 mm long.</string>
+    <string name="measure_strip_step_2">Wrap it around the base of your finger.</string>
+    <string name="measure_strip_step_3">Mark where the paper overlaps.</string>
+    <string name="measure_strip_step_4">Lay it flat on the ruler and set the marker.</string>
+    <string name="measure_strip_steps_note">Fingers change size through the day. Measure two or three times and use the largest reading that feels comfortable.</string>
+    <string name="measure_strip_dont_show_again">Don\'t show these steps again</string>
+    <string name="measure_strip_ready">I\'m ready</string>
+
+    <!-- Calibration additions -->
+    <string name="calibration_status_adjusted">Outline adjusted</string>
+    <string name="calibration_scale_unusual_live">Looks unusual — check the edges</string>
+    <string name="calibration_reset_adjustment">Reset adjustment</string>
+    <string name="calibration_uk_pound_hint">Align corners to circle</string>
+
+    <!-- Measure: Paper strip ruler (#s7) -->
+    <string name="measure_strip_how_to">How to</string>
+    <string name="measure_strip_ruler_instruction">Lay the strip flat along the ruler with one end at 0. Drag the marker to the overlap mark.</string>
+    <string name="measure_strip_circumference_label">Finger circumference</string>
+    <string name="measure_strip_status_calibrated_fmt">Calibrated, ±%1$s mm. Thick paper adds error.</string>
+    <string name="measure_strip_status_estimated_fmt">Estimated, ±%1$s mm. Thick paper adds error.</string>
+
+    <string name="measure_keypad_title">Enter exact diameter</string>
+    <string name="measure_keypad_cancel">Cancel</string>
+    <string name="measure_keypad_confirm">Set</string>
+
+    <!-- Result -->
+    <string name="result_title">Your size</string>
+    <string name="result_close_cd">Close</string>
+    <string name="result_range_fmt">Likely between US %1$s and %2$s</string>
+    <string name="result_also_us_selected">Also %1$s in UK, %2$s in EU, %3$s in Japan</string>
+    <string name="result_also_uk_selected">Also %1$s in US, %2$s in EU, %3$s in Japan</string>
+    <string name="result_also_eu_selected">Also %1$s in US, %2$s in UK, %3$s in Japan</string>
+    <string name="result_also_jp_selected">Also %1$s in US, %2$s in UK, %3$s in EU</string>
+    <string name="result_detail_diameter">Diameter</string>
+    <string name="result_detail_circumference">Circumference</string>
+    <string name="result_detail_method">Method</string>
+    <string name="result_detail_accuracy">Accuracy</string>
+    <string name="result_band_width_label">Band width</string>
+    <string name="result_band_advice_fmt">Wide bands fit tighter. Consider US %1$s.</string>
+    <string name="result_note">Estimate only. Confirm with a physical gauge. If unsure, choose the larger size.</string>
+    <string name="result_share">Share</string>
+    <string name="result_save">Save</string>
+    <string name="result_saved">Saved</string>
+    <string name="result_saved_snackbar">Saved</string>
+    <string name="result_saved_snackbar_view">View</string>
+    <string name="result_accuracy_calibrated_fmt">Calibrated, ±%1$s mm</string>
+    <string name="result_accuracy_estimated_fmt">Estimated, ±%1$s mm</string>
+    <string name="result_diameter_fmt">%1$s mm</string>
+    <string name="result_circumference_fmt">%1$s mm</string>
+    <string name="result_method_match_ring">Match a ring</string>
+    <string name="result_method_paper_strip">Paper strip</string>
+
+    <!-- Save size sheet -->
+    <string name="save_sheet_title">Save size</string>
+    <string name="save_sheet_name_label">Name</string>
+    <string name="save_sheet_name_default">My ring</string>
+    <string name="save_sheet_who_label">Who</string>
+    <string name="save_sheet_who_new_person">New person</string>
+    <string name="save_sheet_hand_label">Hand</string>
+    <string name="save_sheet_finger_label">Finger</string>
+    <string name="save_sheet_note_label">Note, optional</string>
+    <string name="save_sheet_note_hint">For example, measured in the evening</string>
+    <string name="save_sheet_cancel">Cancel</string>
+    <string name="save_sheet_save">Save</string>
+    <string name="save_sheet_error_fmt">Could not save: %1$s</string>
+
+    <!-- New person dialog -->
+    <string name="new_person_title">New person</string>
+    <string name="new_person_name_label">Name</string>
+    <string name="new_person_name_hint">For example, Partner</string>
+    <string name="new_person_cancel">Cancel</string>
+    <string name="new_person_create">Create</string>
+    <string name="new_person_error_empty">Name cannot be empty</string>
+    <string name="new_person_error_duplicate">A person with that name already exists</string>
+
+    <!-- Saved sizes (S9) -->
+    <string name="saved_sizes_title">Saved sizes</string>
+    <string name="saved_sizes_search_cd">Search</string>
+    <string name="saved_sizes_search_close_cd">Close search</string>
+    <string name="saved_sizes_people_button">People</string>
+    <string name="saved_sizes_search_placeholder">Search by name or note</string>
+    <string name="saved_sizes_filter_all">All</string>
+    <string name="saved_sizes_empty_title">No saved sizes yet.</string>
+    <string name="saved_sizes_empty_body">Measure a ring and tap Save to keep it here.</string>
+    <string name="saved_sizes_empty_cta">Measure now</string>
+    <string name="saved_sizes_no_matches_fmt">No matches for \"%1$s\"</string>
+    <string name="saved_sizes_meta_fmt">%1$s %2$s finger · %3$s mm · %4$s</string>
+    <string name="saved_sizes_deleted_snackbar">Deleted</string>
+    <string name="saved_sizes_undo">Undo</string>
+    <string name="saved_sizes_export">Export</string>
+
+    <!-- Size detail (S10) -->
+    <string name="size_detail_share_cd">Share</string>
+    <string name="size_detail_more_cd">More options</string>
+    <string name="size_detail_edit">Edit</string>
+    <string name="size_detail_delete">Delete</string>
+    <string name="size_detail_advice_fmt">Wide band: consider US %1$s.</string>
+    <string name="size_detail_person">Person</string>
+    <string name="size_detail_hand_finger">Hand and finger</string>
+    <string name="size_detail_band_width">Band width</string>
+    <string name="size_detail_date">Date</string>
+    <string name="size_detail_note">Note</string>
+    <string name="size_detail_measure_again">Measure again</string>
+    <string name="size_detail_share">Share</string>
+    <string name="size_detail_delete_title">Delete this size?</string>
+    <string name="size_detail_delete_body_fmt">\"%1$s\" will be removed.</string>
+    <string name="size_detail_delete_cancel">Cancel</string>
+    <string name="size_detail_delete_confirm">Delete</string>
+
+    <!-- Edit size sheet -->
+    <string name="edit_size_sheet_title">Edit size</string>
+    <string name="edit_size_error_fmt">Could not save: %1$s</string>
+
+    <!-- People (S11) -->
+    <string name="people_title">People</string>
+    <string name="people_edit_cd">Edit person</string>
+    <string name="people_size_count_one">1 size</string>
+    <string name="people_size_count_fmt">%1$d sizes</string>
+    <string name="people_add_person">Add person</string>
+
+    <!-- Profile edit (S12) -->
+    <string name="profile_edit_title_edit">Edit person</string>
+    <string name="profile_edit_title_add">Add person</string>
+    <string name="profile_edit_name_label">Name</string>
+    <string name="profile_edit_name_hint">For example, Partner</string>
+    <string name="profile_edit_note_label">Note, optional</string>
+    <string name="profile_edit_note_hint">For example, partner</string>
+    <string name="profile_edit_save">Save</string>
+    <string name="profile_edit_delete">Delete person</string>
+    <string name="profile_edit_delete_no_sizes">This person has no saved sizes.</string>
+    <string name="profile_edit_delete_move_fmt">Move %1$d %2$s to Me</string>
+    <string name="profile_edit_delete_remove_fmt">Delete %1$d %2$s too</string>
+    <string name="profile_edit_delete_cancel">Cancel</string>
+    <string name="profile_edit_error_empty">Name cannot be empty</string>
+    <string name="profile_edit_error_duplicate">A person with that name already exists</string>
+
+    <string name="people_size_singular">size</string>
+    <string name="people_size_plural">sizes</string>
+
+    <!-- Gift mode (S13) -->
+    <string name="gift_mode_title">Gift mode</string>
+    <string name="gift_mode_heading">Measuring for someone else?</string>
+    <string name="gift_mode_body">The best gift size comes from a ring they already wear. Choose how you\'ll get it.</string>
+    <string name="gift_mode_for_label">For</string>
+    <string name="gift_mode_someone_new">Someone new</string>
+    <string name="gift_mode_measure_own_title">Measure a ring they own</string>
+    <string name="gift_mode_measure_own_desc">Borrow a ring they wear on the same finger, and match it on screen.</string>
+    <string name="gift_mode_find_secret_title">Find a size without asking</string>
+    <string name="gift_mode_find_secret_desc">Tips for getting a size quietly.</string>
+    <string name="gift_mode_note">Use a ring from the same finger, and ignore very loose or very thick rings. If unsure, go up a size and plan on resizing.</string>
+
+    <!-- Guide and tools (S14) -->
+    <string name="guide_and_tools_title">Guide and tools</string>
+    <string name="guide_and_tools_section_guides">Guides</string>
+    <string name="guide_and_tools_section_tools">Tools</string>
+
+    <!-- Guide article scaffolding (S15) -->
+    <string name="guide_article_related">Related</string>
+    <string name="guide_article_measure_now">Measure now</string>
+
+    <!-- Guide article: Getting an accurate size -->
+    <string name="guide_accurate_size_title">Getting an accurate size</string>
+    <string name="guide_accurate_size_lead">Measure when your hands are at a normal temperature, and more than once.</string>
+    <string name="guide_accurate_size_1_h">Pick your moment</string>
+    <string name="guide_accurate_size_1_b">Fingers swell in heat and shrink in the cold. Avoid measuring right after exercise or a hot bath.</string>
+    <string name="guide_accurate_size_2_h">Measure more than once</string>
+    <string name="guide_accurate_size_2_b">Take two or three readings on different days and use the largest that feels comfortable.</string>
+    <string name="guide_accurate_size_3_h">Use the same finger</string>
+    <string name="guide_accurate_size_3_b">Sizes differ between fingers and hands. Always measure the finger the ring will be worn on.</string>
+    <string name="guide_accurate_size_4_h">Think about the knuckle</string>
+    <string name="guide_accurate_size_4_b">The ring must pass the knuckle with slight resistance and stay put at the base.</string>
+
+    <!-- Guide article: Knuckle size and fit -->
+    <string name="guide_knuckle_fit_title">Knuckle size and fit</string>
+    <string name="guide_knuckle_fit_lead">The ring must pass the knuckle and sit comfortably at the base.</string>
+    <string name="guide_knuckle_fit_1_h">Measuring the knuckle</string>
+    <string name="guide_knuckle_fit_1_b">If your knuckle is wider than the base of your finger, measure both and pick a size between them.</string>
+    <string name="guide_knuckle_fit_2_h">The fit test</string>
+    <string name="guide_knuckle_fit_2_b">A well-fitting ring slides over the knuckle with slight resistance and does not spin freely at the base.</string>
+    <string name="guide_knuckle_fit_3_h">Tight vs loose</string>
+    <string name="guide_knuckle_fit_3_b">Too tight can restrict blood flow. Too loose falls off. Comfort matters more than a perfect size number.</string>
+    <string name="guide_knuckle_fit_4_h">When to size up</string>
+    <string name="guide_knuckle_fit_4_b">If your knuckle is much wider than the base, consider sizing up a quarter or half size.</string>
+
+    <!-- Guide article: Wide bands -->
+    <string name="guide_wide_bands_title">Wide bands</string>
+    <string name="guide_wide_bands_lead">Wider bands fit tighter than narrow ones, so the same size feels different.</string>
+    <string name="guide_wide_bands_1_h">Why wide bands fit tighter</string>
+    <string name="guide_wide_bands_1_b">The wider the band, the more surface area contacts the finger. That extra contact makes the ring feel snug.</string>
+    <string name="guide_wide_bands_2_h">The size rule</string>
+    <string name="guide_wide_bands_2_b">For bands 6 to 7.9 mm, consider a quarter size up. For 8 mm or wider, consider half a size up.</string>
+    <string name="guide_wide_bands_3_h">Comfort fit bands</string>
+    <string name="guide_wide_bands_3_b">Comfort-fit bands have a curved inner edge that sits differently from a flat band.</string>
+    <string name="guide_wide_bands_4_h">Ask your jeweller</string>
+    <string name="guide_wide_bands_4_b">For significant sizing, check with a jeweller who can measure the actual band.</string>
+
+    <!-- Guide article: Finding a size in secret -->
+    <string name="guide_secret_size_title">Finding a size in secret</string>
+    <string name="guide_secret_size_lead">Getting a partner\'s ring size without asking takes a bit of planning.</string>
+    <string name="guide_secret_size_1_h">Borrow a ring they wear</string>
+    <string name="guide_secret_size_1_b">Take a ring they already wear on the same finger and match it on screen. This is the most reliable method.</string>
+    <string name="guide_secret_size_2_h">Which finger</string>
+    <string name="guide_secret_size_2_b">Rings on the ring finger of the right hand may not fit the left. Match the same finger and hand.</string>
+    <string name="guide_secret_size_3_h">Watch out for thick or loose rings</string>
+    <string name="guide_secret_size_3_b">Very loose or very wide rings can give a misleading measurement.</string>
+    <string name="guide_secret_size_4_h">If in doubt, size up</string>
+    <string name="guide_secret_size_4_b">A slightly loose ring can be resized smaller. Too tight is harder to fix.</string>
+
+    <!-- Guide article: Resizing and what to expect -->
+    <string name="guide_resizing_title">Resizing and what to expect</string>
+    <string name="guide_resizing_lead">Most rings can be resized, but some designs have limits.</string>
+    <string name="guide_resizing_1_h">Resizing up</string>
+    <string name="guide_resizing_1_b">Resizing up a small amount is usually straightforward. Larger resizes may need more metal.</string>
+    <string name="guide_resizing_2_h">Resizing down</string>
+    <string name="guide_resizing_2_b">Resizing down is easier than up, though patterned or stone-set bands can be tricky.</string>
+    <string name="guide_resizing_3_h">Metal limits</string>
+    <string name="guide_resizing_3_b">Some metals such as titanium and tungsten cannot be resized at all. Check before buying.</string>
+    <string name="guide_resizing_4_h">Design limits</string>
+    <string name="guide_resizing_4_b">Full eternity bands, channel settings, and engraved rings often cannot be resized without visible damage.</string>
+
+    <!-- Size converter (S16) -->
+    <string name="converter_title">Size converter</string>
+    <string name="converter_show_full_chart">Show full chart</string>
+    <string name="converter_copy">Copy</string>
+    <string name="converter_copied_snackbar">Copied</string>
+    <string name="converter_full_chart_title">Size chart</string>
+
+    <!-- Ring width guide (S17) -->
+    <string name="width_guide_title">Ring width guide</string>
+    <string name="width_guide_body">Wider bands fit tighter. Pick a width to see how it affects your size.</string>
+    <string name="width_guide_your_size">Your size</string>
+    <string name="width_guide_suggested">Suggested for this width</string>
+    <string name="width_guide_note">Guidance varies by finger and band shape. Your jeweller may advise differently.</string>
+    <string name="width_guide_width_fmt">%1$s mm</string>
+
+    <string name="width_guide_us_size_fmt">US %1$s</string>
+
+    <!-- Export (S18) -->
+    <string name="export_title">Export and share</string>
+    <string name="export_count_singular">1 size</string>
+    <string name="export_count_plural">%1$d sizes</string>
+    <string name="export_format_text">Text</string>
+    <string name="export_format_pdf">PDF</string>
+    <string name="export_format_csv">CSV</string>
+    <string name="export_include_notes">Include notes</string>
+    <string name="export_include_accuracy">Include accuracy note</string>
+    <string name="export_share">Share</string>
+    <string name="export_save_to_file">Save to file</string>
+    <string name="export_shared_snackbar">Shared</string>
+    <string name="export_saved_snackbar">Saved</string>
+    <string name="export_failed_title">Could not export</string>
+    <string name="export_failed_body">Something went wrong while preparing the export. Please try again.</string>
+    <string name="export_empty_error">Nothing to export</string>
+    <string name="export_dismiss">OK</string>
+    <string name="export_pdf_note">PDF file with %1$d %2$s</string>
+
+    <!-- Settings (S19) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_measuring">Measuring</string>
+    <string name="settings_default_system">Default size system</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_calibration">Calibration</string>
+    <string name="settings_calibration_not_calibrated">Not calibrated</string>
+    <string name="settings_calibration_calibrated_fmt">Calibrated, %1$s, %2$s</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_section_data">Your data</string>
+    <string name="settings_backup">Back up to file</string>
+    <string name="settings_restore">Restore from file</string>
+    <string name="settings_delete_all">Delete all data</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about">About and privacy</string>
+
+    <!-- Settings dialogs -->
+    <string name="restore_dialog_body">How should the backup be combined with what\'s already on this device?</string>
+    <string name="restore_dialog_merge_desc">Keep existing data and add the backup. People with the same name are not duplicated.</string>
+    <string name="restore_dialog_replace_desc">Delete existing sizes and people (except Me), then load the backup.</string>
+    <string name="restore_dialog_cancel">Cancel</string>
+    <string name="restore_success_snackbar">Backup restored</string>
+    <string name="restore_failed_title">Could not restore</string>
+    <string name="restore_failed_body">The file could not be read as a Ring Sizer backup.</string>
+    <string name="backup_saved_snackbar">Backup saved</string>
+    <string name="backup_failed_title">Could not save backup</string>
+    <string name="backup_failed_body">The file could not be written. Check available storage and try again.</string>
+
+    <string name="delete_all_dialog_cancel">Cancel</string>
+    <string name="delete_all_done_snackbar">All data deleted</string>
+    <string name="delete_all_failed_title">Could not delete data</string>
+    <string name="delete_all_failed_body">Something went wrong while clearing your data. Please try again.</string>
+
+    <string name="recalibrate_dialog_title">Recalibrate screen?</string>
+    <string name="recalibrate_dialog_body">Old results keep their old accuracy label. New measurements will use the new calibration.</string>
+    <string name="recalibrate_dialog_cancel">Cancel</string>
+    <string name="recalibrate_dialog_confirm">Recalibrate</string>
+
+    <!-- About (S20) -->
+    <string name="about_title">About</string>
+    <string name="about_version_fmt">Version %1$s</string>
+    <string name="about_tagline">Free, no ads, no account.</string>
+    <string name="about_body">Your ring sizes, people and notes are stored only on your device. The app sends anonymous usage data and crash reports to help us improve the app. No account, no ads, no tracking for advertising.</string>
+    <string name="about_link_privacy">Privacy policy</string>
+    <string name="about_link_licences">Open-source licences</string>
+    <string name="about_link_accuracy">Accuracy and limits</string>
+    <string name="about_link_feedback">Send feedback</string>
+    <string name="about_made_by">Made by Dynasty</string>
+    <string name="about_dismiss">OK</string>
+
+    <string name="about_link_terms">Terms and conditions</string>
+
+    <!-- About: Privacy dialog -->
+    <string name="privacy_dialog_title">Privacy policy</string>
+    <string name="privacy_dialog_body">Ring Sizer does not require an account. No personal information is collected.\n\nYour saved ring sizes, people and notes stay on your device. They are never uploaded.\n\nThe app sends anonymous usage data and crash reports to help us improve the app. This includes which screens you visit, which features you use, device model and OS version, and crash stack traces. It does not include your saved sizes, notes, or any personal information.\n\nNo ads. No subscription.</string>
+
+    <!-- About: Licences dialog -->
+    <string name="licences_dialog_title">Open-source licences</string>
+    <string name="licences_dialog_body">Ring Sizer is built with the following open-source libraries:\n\n• Kotlin and Coroutines — Apache 2.0\n• Jetpack Compose and Material 3 — Apache 2.0\n• AndroidX libraries — Apache 2.0\n• Koin — Apache 2.0\n• Room — Apache 2.0\n• DataStore — Apache 2.0\n• kotlinx.serialization — Apache 2.0\n• Timber — Apache 2.0\n• Firebase (Analytics, Crashlytics, Performance, Remote Config, Messaging) — Apache 2.0 (Google)\n\nFull licence texts are available in the app\'s source repository.</string>
+
+    <!-- About: Accuracy dialog -->
+    <string name="accuracy_dialog_title">Accuracy and limits</string>
+    <string name="accuracy_dialog_body">Screen-based ring sizers are estimates.\n\nAccuracy depends on calibration, screen quality and density, how closely the ring is placed on the circle, and the finger itself (temperature, time of day, recent activity).\n\nFor the best result, calibrate first, measure more than once on different days, and confirm with a physical gauge or jeweller before ordering. If between sizes, choose the larger.\n\nRing Sizer does not replace a physical ring gauge or a jeweller\'s measurement.</string>
+
+    <!-- Unlikely reading — update title and body -->
+    <string name="measure_unlikely_body_above_fmt">%1$s mm is larger than most rings (above US 15½). Check your measurement, or continue if it\'s right.</string>
+    <string name="measure_unlikely_body_below_fmt">%1$s mm is smaller than most rings (below US 1). Check your measurement, or continue if it\'s right.</string>
+
+    <!-- Scale looks off -->
+    <string name="calibration_scale_warning_title">The scale looks off</string>
+    <string name="calibration_scale_warning_body">At this size your screen would be much larger or smaller than a typical phone. Check that the card or coin fits the outline exactly.</string>
+    <string name="calibration_scale_warning_go_back">Adjust again</string>
+    <string name="calibration_scale_warning_save_anyway">Save anyway</string>
+
+    <!-- Delete person -->
+    <string name="profile_edit_delete_title_fmt">Delete %1$s?</string>
+    <string name="profile_edit_delete_has_sizes_fmt">%1$s has %2$d saved sizes. Move them to Me, or delete them along with %3$s.</string>
+    <string name="profile_edit_delete_move">Move sizes to Me</string>
+    <string name="profile_edit_delete_remove">Delete sizes too</string>
+    <string name="profile_edit_delete_single">Delete</string>
+
+    <!-- Restore backup -->
+    <string name="restore_dialog_title">Restore this backup?</string>
+    <string name="restore_dialog_body_fmt">Found %1$d %2$s and %3$d %4$s, saved on %5$s. You can add them to what you have, or replace everything.</string>
+    <string name="restore_dialog_merge">Add to my sizes</string>
+    <string name="restore_dialog_replace">Replace everything</string>
+
+    <!-- Delete all data -->
+    <string name="delete_all_dialog_title">Delete everything?</string>
+    <string name="delete_all_dialog_body">This permanently removes all saved sizes and people from this phone. It can\'t be undone.</string>
+    <string name="delete_all_dialog_confirm">Delete all</string>
+
+    <!-- Save error -->
+    <string name="save_error_title">Couldn\'t save</string>
+    <string name="save_error_body">Something went wrong while saving. Your measurement is still on screen, so you can try again.</string>
+
+    <!-- Screen changed (new) -->
+    <string name="screen_changed_title">Your screen has changed</string>
+    <string name="screen_changed_body">The display resolution is different from when you last calibrated, so measurements may be off. Calibrating again takes about a minute.</string>
+    <string name="screen_changed_calibrate">Calibrate again</string>
+    <string name="screen_changed_not_now">Not now</string>
+
+    <!-- Reset calibration (new) -->
+    <string name="reset_calibration_title">Reset calibration?</string>
+    <string name="reset_calibration_body">Measurements will use an estimate (about ±1.0 mm) until you calibrate again. Your saved sizes are not changed.</string>
+    <string name="reset_calibration_cancel">Cancel</string>
+    <string name="reset_calibration_confirm">Reset</string>
+
+    <!-- Replace saved size (new) -->
+    <string name="replace_size_title_fmt">Replace %1$s\'s size?</string>
+    <string name="replace_size_body_fmt">%1$s already has a saved size for %2$s %3$s (US %4$s). Replace it with this one, or keep both.</string>
+    <string name="replace_size_replace">Replace</string>
+    <string name="replace_size_keep_both">Keep both</string>
+
+    <!-- Generic dialog actions -->
+    <string name="error_try_again">Try again</string>
+    <string name="error_close">Close</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="measure_unlikely_title">That\'s an unusual size</string>
+    <string name="measure_unlikely_body">This size is outside the usual range, US 1 to 15½. Check the ring or strip, then measure again.</string>
+
+    <!-- Added keys for updated UI components -->
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_get_started">Get started</string>
+    <string name="welcome_title_1">Find your\nring size.</string>
+    <string name="welcome_body_1">Match a ring you own or wrap a strip of paper around your finger.</string>
+    <string name="welcome_title_2">Calibrate once\nfor accuracy.</string>
+    <string name="welcome_body_2">Every screen is slightly different. A payment card or coin makes your results accurate.</string>
+    <string name="welcome_title_3">Two simple\nways to measure.</string>
+    <string name="welcome_body_3">Use a ring you already wear on screen, or measure with a thin paper strip.</string>
+
+    <string name="calibration_done_start_measuring">Start measuring</string>
+    <string name="calibration_done_home">Back to home</string>
+
+    <string name="measure_strip_steps_sub">Follow these steps to measure your finger with a thin strip of paper.</string>
+    <string name="measure_strip_step_1_title">Cut a thin strip</string>
+    <string name="measure_strip_step_1_body">Cut a strip of paper about 10 mm wide and 100 mm long.</string>
+    <string name="measure_strip_step_2_title">Wrap and mark</string>
+    <string name="measure_strip_step_2_body">Wrap it snugly around the base of your finger and mark where it overlaps.</string>
+    <string name="measure_strip_step_3_title">Measure on screen</string>
+    <string name="measure_strip_step_3_body">Lay the strip flat along the ruler and drag the marker to your mark.</string>
+    <string name="measure_strip_skip_steps">Don\'t show these steps again</string>
+
+    <string name="saved_sizes_search_hint">Search by name or note</string>
+    <string name="saved_sizes_search_clear_cd">Clear search</string>
+
+    <string name="size_detail_delete_body">\"%1$s\" will be removed.</string>
+
+    <string name="people_add">Add person</string>
+
+    <string name="profile_edit_title">Edit person</string>
+    <string name="profile_add_title">Add person</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_note_label">Note, optional</string>
+    <string name="profile_error_empty_name">Name cannot be empty</string>
+    <string name="profile_error_duplicate_name">A person with that name already exists</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_delete_button">Delete person</string>
+    <string name="profile_delete_title">Delete %1$s?</string>
+    <string name="profile_delete_body_empty">%1$s has no saved sizes.</string>
+    <string name="profile_delete_move_to_me">Move sizes to Me</string>
+    <string name="profile_delete_all">Delete sizes too</string>
+    <string name="profile_delete_confirm">Delete</string>
+
+    <plurals name="people_size_count">
+        <item quantity="one">1 size</item>
+        <item quantity="other">%1$d sizes</item>
+    </plurals>
+
+    <plurals name="profile_delete_body_with_sizes">
+        <item quantity="one">%1$s has %2$d saved size. Move it to Me, or delete it along with %1$s.</item>
+        <item quantity="other">%1$s has %2$d saved sizes. Move them to Me, or delete them along with %1$s.</item>
+    </plurals>
+
+    <string name="settings_dialog_cancel">Cancel</string>
+    <string name="settings_delete_all_title">Delete everything?</string>
+    <string name="settings_delete_all_body">This permanently removes all saved sizes and people from this phone. It can\'t be undone.</string>
+    <string name="settings_delete_all_highlight">Permanent action</string>
+    <string name="settings_delete_all_confirm">Delete all</string>
+
+    <string name="settings_recalibrate_title">Recalibrate screen?</string>
+    <string name="settings_recalibrate_body">Old results keep their old accuracy label. New measurements will use the new calibration.</string>
+    <string name="settings_recalibrate_confirm">Recalibrate</string>
+
+    <string name="settings_restore_title">Restore this backup?</string>
+    <string name="settings_restore_body">Found %1$d sizes and %2$d people. You can add them to what you have, or replace everything.</string>
+    <string name="settings_restore_add">Add to my sizes</string>
+    <string name="settings_restore_replace">Replace everything</string>
+
+    <string name="export_format_label">Format</string>
+    <string name="export_save_file">Save to file</string>
+
+    <string name="about_section_links">Links</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_terms">Terms and conditions</string>
+    <string name="about_rate">Rate Ring Sizer</string>
+    <string name="about_contact">Send feedback</string>
+
+    <string name="converter_full_chart">Show full chart</string>
+
+    <string name="gift_mode_picker_title">Measuring for someone else?</string>
+    <string name="gift_mode_picker_body">The best gift size comes from a ring they already wear. Choose how you\'ll get it.</string>
+    <string name="gift_mode_option_match">Measure a ring they own</string>
+    <string name="gift_mode_option_ask">Find a size without asking</string>
+</resources>

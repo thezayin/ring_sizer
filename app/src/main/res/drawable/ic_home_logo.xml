@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0E0E0F"
+        android:pathData="M24,0h60c13.3,0 24,10.7 24,24v60c0,13.3 -10.7,24 -24,24H24C10.7,108 0,97.3 0,84V24C0,10.7 10.7,0 24,0z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,30
+                          a24,24 0 1,1 0,48
+                          a24,24 0 1,1 0,-48z"
+        android:strokeWidth="3.4"
+        android:strokeColor="#D4A24C" />
+
+    <!-- Broken horizontal caliper diameter line -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,54 L52.5,54
+                          M55.5,54 L74,54"
+        android:strokeWidth="1.2"
+        android:strokeColor="#D4A24C"
+        android:strokeLineCap="round" />
+
+    <!-- End-caps and hairline ruler ticks -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,52.2 L34,55.8
+                          M39,52.4 L39,55.6
+                          M44,51.0 L44,57.0
+                          M49,52.4 L49,55.6
+                          M59,52.4 L59,55.6
+                          M64,51.0 L64,57.0
+                          M69,52.4 L69,55.6
+                          M74,52.2 L74,55.8"
+        android:strokeWidth="1.2"
+        android:strokeColor="#D4A24C"
+        android:strokeLineCap="round" />
+</vector>

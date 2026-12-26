@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "832568093711",
+    "project_id": "ring-sizer-android",
+    "storage_bucket": "ring-sizer-android.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:832568093711:android:79753c700f523e7382077a",
+        "android_client_info": {
+          "package_name": "com.dynasty.ringsizer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_epaumcUFmsOSl1Und9rUb18yneP96M4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
