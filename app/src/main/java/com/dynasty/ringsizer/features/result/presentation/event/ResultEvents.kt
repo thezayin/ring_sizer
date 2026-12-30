@@ -18,6 +18,9 @@ sealed interface ResultEvents {
     data class SaveSheetNoteChanged(val note: String) : ResultEvents
     data object SaveSheetConfirm : ResultEvents
 
+    data object ReplaceConfirm : ResultEvents
+    data object ReplaceKeepBoth : ResultEvents
+
     data object NewPersonDialogDismiss : ResultEvents
     data class NewPersonNameChanged(val name: String) : ResultEvents
     data object NewPersonConfirm : ResultEvents

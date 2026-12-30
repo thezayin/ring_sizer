@@ -3,6 +3,7 @@ package com.dynasty.ringsizer.features.result.presentation.di
 import com.dynasty.ringsizer.features.result.data.repository.ResultRepositoryImpl
 import com.dynasty.ringsizer.features.result.domain.repository.ResultRepository
 import com.dynasty.ringsizer.features.result.domain.usecase.CreatePersonUseCase
+import com.dynasty.ringsizer.features.result.domain.usecase.FindExistingSizeUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.GetLastResultTabUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.GetPeopleUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.SaveSizeUseCase
@@ -17,6 +18,7 @@ import org.koin.dsl.module
 val resultModule = module {
     singleOf(::ResultRepositoryImpl) bind ResultRepository::class
     factoryOf(::SaveSizeUseCase)
+    factoryOf(::FindExistingSizeUseCase)
     factoryOf(::GetPeopleUseCase)
     factoryOf(::CreatePersonUseCase)
     factoryOf(::GetLastResultTabUseCase)

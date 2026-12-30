@@ -46,11 +46,6 @@ class CalibrationViewModel(
                     } else {
                         it.customWidthInput
                     },
-                    isCustomWidthInInches = if (event.referenceType == CalibrationReference.KNOWN_OBJECT) {
-                        false
-                    } else {
-                        it.isCustomWidthInInches
-                    },
                     objectWidthPx = event.currentWidthPx,
                     initialObjectWidthPx = event.currentWidthPx,
                     screenWidthPx = event.screenWidthPx,
@@ -62,19 +57,8 @@ class CalibrationViewModel(
 
             is CalibrationEvents.ReferenceSelected -> _uiState.update { state ->
                 val currentPxPerMm = state.pxPerMm.takeIf { it > 0.0 } ?: state.initialPxPerMm
-                val normalizedCustomInput = if (
-                    event.reference == CalibrationReference.KNOWN_OBJECT &&
-                    state.isCustomWidthInInches &&
-                    state.selectedReference != CalibrationReference.KNOWN_OBJECT
-                ) {
-                    val mmValue = state.customWidthInput.toDoubleOrNull()?.takeIf { it > 0.0 }
-                        ?: CalibrationReference.PAYMENT_CARD.widthMm
-                    String.format(Locale.US, "%.2f", mmValue / 25.4)
-                } else {
-                    state.customWidthInput
-                }
                 val newRefMm = if (event.reference == CalibrationReference.KNOWN_OBJECT) {
-                    normalizedCustomInput.toDoubleOrNull()?.takeIf { it > 0.0 }?.let {
+                    state.customWidthInput.toDoubleOrNull()?.takeIf { it > 0.0 }?.let {
                         if (state.isCustomWidthInInches) it * 25.4 else it
                     } ?: CalibrationReference.PAYMENT_CARD.widthMm
                 } else {
@@ -86,7 +70,6 @@ class CalibrationViewModel(
                 )
                 state.copy(
                     selectedReference = event.reference,
-                    customWidthInput = normalizedCustomInput,
                     objectWidthPx = newWidthPx
                 )
             }
@@ -165,6 +148,10 @@ class CalibrationViewModel(
             CalibrationEvents.HideScaleWarningDialog -> _uiState.update {
                 it.copy(showScaleWarningDialog = false)
             }
+
+            CalibrationEvents.ResetClick -> _uiState.update { it.copy(showResetDialog = true) }
+            CalibrationEvents.ResetConfirm -> handleResetConfirm()
+            CalibrationEvents.ResetDismiss -> _uiState.update { it.copy(showResetDialog = false) }
         }
     }
 
@@ -328,6 +315,20 @@ class CalibrationViewModel(
     }
 
     fun onResetClick() {
+        handleEvent(CalibrationEvents.ResetClick)
+    }
+
+    fun onResetConfirm() {
+        handleEvent(CalibrationEvents.ResetConfirm)
+    }
+
+    fun onResetDismiss() {
+        handleEvent(CalibrationEvents.ResetDismiss)
+    }
+
+    private fun handleResetConfirm() {
+        _uiState.update { it.copy(showResetDialog = false) }
+
         viewModelScope.launch {
             try {
                 resetCalibrationUseCase()

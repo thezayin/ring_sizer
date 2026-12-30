@@ -8,10 +8,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import com.dynasty.ringsizer.features.measure.presentation.components.MatchRingScreenContent
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun MatchRingScreen(
@@ -20,15 +18,16 @@ fun MatchRingScreen(
     onCalibrateClick: () -> Unit
 ) {
     val viewModel: MatchRingViewModel = koinViewModel()
-    val preferencesRepository: PreferencesRepository = koinInject()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val settings by preferencesRepository.settings.collectAsStateWithLifecycle(initialValue = null)
-    val hapticsEnabled = settings?.hapticsEnabled ?: true
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
+        val metrics = context.resources.displayMetrics
         viewModel.onScreenShown()
-        viewModel.initialize(fallbackXdpi = context.resources.displayMetrics.xdpi)
+        viewModel.initialize(
+            fallbackXdpi = metrics.xdpi,
+            currentDensityDpi = metrics.densityDpi
+        )
     }
 
     DisposableEffect(Unit) {
@@ -41,16 +40,21 @@ fun MatchRingScreen(
 
     MatchRingScreenContent(
         state = state,
-        hapticsEnabled = hapticsEnabled,
         onBackClick = onBackClick,
         onDiameterChanged = viewModel::onDiameterChanged,
         onStep = viewModel::onStep,
-        onReadoutClick = viewModel::onKeypadOpen,
-        onKeypadDismiss = viewModel::onKeypadDismiss,
-        onKeypadConfirm = viewModel::onKeypadConfirm,
+        onPinch = viewModel::onPinch,
         onSeeResultClick = { viewModel.onSeeResultClick(onSeeResult) },
         onShowAnywayClick = { viewModel.onShowAnyway(onSeeResult) },
         onDismissUnlikelyDialog = viewModel::onDismissUnlikelyDialog,
-        onCalibrateClick = onCalibrateClick
+        onCalibrateClick = onCalibrateClick,
+        onKeypadOpen = viewModel::onKeypadOpen,
+        onKeypadDismiss = viewModel::onKeypadDismiss,
+        onKeypadConfirm = viewModel::onKeypadConfirm,
+        onScreenChangedDismiss = viewModel::onScreenChangedDismiss,
+        onScreenChangedCalibrate = {
+            viewModel.onScreenChangedCalibrate()
+            onCalibrateClick()
+        }
     )
 }

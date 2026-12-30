@@ -9,18 +9,14 @@ class FirebaseMessagingRepositoryImpl : MessagingRepository {
 
     private val firebaseMessaging: FirebaseMessaging = FirebaseMessaging.getInstance()
 
-    @Suppress("DEPRECATION")
     override suspend fun register(): Result<Unit> = runCatching {
-        firebaseMessaging.isAutoInitEnabled = true
         val token = firebaseMessaging.getToken().await()
         Timber.tag("Messaging").d("FCM token acquired: %s…", token.take(10))
     }.onFailure { e ->
         Timber.tag("Messaging").w(e, "Failed to acquire FCM token")
     }
 
-    @Suppress("DEPRECATION")
     override suspend fun unregister(): Result<Unit> = runCatching {
-        firebaseMessaging.isAutoInitEnabled = false
         firebaseMessaging.deleteToken().await()
         Timber.tag("Messaging").d("FCM token deleted")
     }.onFailure { e ->

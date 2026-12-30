@@ -8,10 +8,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import com.dynasty.ringsizer.features.measure.presentation.components.PaperStripMeasureScreenContent
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun PaperStripMeasureScreen(
@@ -21,15 +19,16 @@ fun PaperStripMeasureScreen(
     onCalibrateClick: () -> Unit
 ) {
     val viewModel: PaperStripViewModel = koinViewModel()
-    val preferencesRepository: PreferencesRepository = koinInject()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val settings by preferencesRepository.settings.collectAsStateWithLifecycle(initialValue = null)
-    val hapticsEnabled = settings?.hapticsEnabled ?: true
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
+        val metrics = context.resources.displayMetrics
         viewModel.onMeasureScreenShown()
-        viewModel.initialize(fallbackYdpi = context.resources.displayMetrics.ydpi)
+        viewModel.initialize(
+            fallbackYdpi = metrics.ydpi,
+            currentDensityDpi = metrics.densityDpi
+        )
     }
 
     DisposableEffect(Unit) {
@@ -42,7 +41,6 @@ fun PaperStripMeasureScreen(
 
     PaperStripMeasureScreenContent(
         state = state,
-        hapticsEnabled = hapticsEnabled,
         onBackClick = onBackClick,
         onHowToClick = {
             viewModel.onHowToOpened()
@@ -53,6 +51,11 @@ fun PaperStripMeasureScreen(
         onSeeResultClick = { viewModel.onSeeResultClick(onSeeResult) },
         onShowAnywayClick = { viewModel.onShowAnyway(onSeeResult) },
         onDismissUnlikelyDialog = viewModel::onDismissUnlikelyDialog,
-        onCalibrateClick = onCalibrateClick
+        onCalibrateClick = onCalibrateClick,
+        onScreenChangedDismiss = viewModel::onScreenChangedDismiss,
+        onScreenChangedCalibrate = {
+            viewModel.onScreenChangedCalibrate()
+            onCalibrateClick()
+        }
     )
 }

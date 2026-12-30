@@ -17,7 +17,8 @@ data class CalibrationState(
     val fallbackXdpi: Float = 0f,
     val initialPxPerMm: Double = 0.0,
     val hasAdjusted: Boolean = false,
-    val showScaleWarningDialog: Boolean = false
+    val showScaleWarningDialog: Boolean = false,
+    val showResetDialog: Boolean = false
 ) {
     val activeReferenceMm: Double
         get() {

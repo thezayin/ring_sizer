@@ -5,13 +5,16 @@ import androidx.lifecycle.viewModelScope
 import com.dynasty.ringsizer.core.analytics.domain.model.AnalyticsEvent
 import com.dynasty.ringsizer.core.analytics.domain.repository.Analytics
 import com.dynasty.ringsizer.core.common.sizing.BandWidth
+import com.dynasty.ringsizer.core.common.sizing.Finger
+import com.dynasty.ringsizer.core.common.sizing.Hand
 import com.dynasty.ringsizer.core.common.sizing.MeasureMethod
 import com.dynasty.ringsizer.core.common.sizing.RingSizingMath
 import com.dynasty.ringsizer.core.common.sizing.SizeSystem
 import com.dynasty.ringsizer.core.database.entity.PersonEntity
+import com.dynasty.ringsizer.core.database.entity.SavedSizeEntity
 import com.dynasty.ringsizer.core.remoteconfig.domain.repository.RemoteConfig
-import com.dynasty.ringsizer.features.result.data.repository.ResultRepositoryImpl
 import com.dynasty.ringsizer.features.result.domain.usecase.CreatePersonUseCase
+import com.dynasty.ringsizer.features.result.domain.usecase.FindExistingSizeUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.GetLastResultTabUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.GetPeopleUseCase
 import com.dynasty.ringsizer.features.result.domain.usecase.SaveSizeUseCase
@@ -30,6 +33,7 @@ class ResultViewModel(
     private val getPeopleUseCase: GetPeopleUseCase,
     private val createPersonUseCase: CreatePersonUseCase,
     private val saveSizeUseCase: SaveSizeUseCase,
+    private val findExistingSizeUseCase: FindExistingSizeUseCase,
     private val getLastResultTabUseCase: GetLastResultTabUseCase,
     private val setLastResultTabUseCase: SetLastResultTabUseCase,
     private val remoteConfig: RemoteConfig,
@@ -44,9 +48,7 @@ class ResultViewModel(
             is ResultEvents.SystemSelected -> handleSystemSelected(event.system)
             is ResultEvents.BandWidthSelected -> handleBandWidthSelected(event.bandWidth)
             ResultEvents.SaveClick -> handleSaveClick()
-            ResultEvents.SaveSheetDismiss -> _uiState.update {
-                it.copy(showSaveSheet = false)
-            }
+            ResultEvents.SaveSheetDismiss -> _uiState.update { it.copy(showSaveSheet = false) }
             is ResultEvents.SaveSheetNameChanged -> _uiState.update { state ->
                 state.copy(saveSheet = state.saveSheet.copy(name = event.name.take(40)))
             }
@@ -61,26 +63,17 @@ class ResultViewModel(
                 state.copy(saveSheet = state.saveSheet.copy(note = event.note.take(140)))
             }
             ResultEvents.SaveSheetConfirm -> handleSaveSheetConfirm()
+            ResultEvents.ReplaceConfirm -> handleReplaceConfirm()
+            ResultEvents.ReplaceKeepBoth -> handleReplaceKeepBoth()
             ResultEvents.NewPersonDialogDismiss -> _uiState.update {
-                it.copy(
-                    showNewPersonDialog = false,
-                    newPersonName = "",
-                    newPersonError = null
-                )
+                it.copy(showNewPersonDialog = false, newPersonName = "", newPersonError = null)
             }
             is ResultEvents.NewPersonNameChanged -> _uiState.update {
-                it.copy(
-                    newPersonName = event.name.take(40),
-                    newPersonError = null
-                )
+                it.copy(newPersonName = event.name.take(40), newPersonError = null)
             }
             ResultEvents.NewPersonConfirm -> handleNewPersonConfirm()
-            ResultEvents.SavedSnackbarShown -> _uiState.update {
-                it.copy(showSavedSnackbar = false)
-            }
-            ResultEvents.ErrorDialogDismiss -> _uiState.update {
-                it.copy(showErrorDialog = false)
-            }
+            ResultEvents.SavedSnackbarShown -> _uiState.update { it.copy(showSavedSnackbar = false) }
+            ResultEvents.ErrorDialogDismiss -> _uiState.update { it.copy(showErrorDialog = false) }
         }
     }
 
@@ -93,10 +86,8 @@ class ResultViewModel(
 
         viewModelScope.launch {
             val config = remoteConfig.sizingConfig.value
-            val lastTab = runCatching { getLastResultTabUseCase() }
-                .getOrDefault(SizeSystem.US)
-            val people = runCatching { getPeopleUseCase() }
-                .getOrDefault(emptyList())
+            val lastTab = runCatching { getLastResultTabUseCase() }.getOrDefault(SizeSystem.US)
+            val people = runCatching { getPeopleUseCase() }.getOrDefault(emptyList())
             val conversion = RingSizingMath.convertFromDiameter(diameterMm, config)
 
             _uiState.update {
@@ -125,40 +116,21 @@ class ResultViewModel(
     }
 
     fun onSystemSelected(system: SizeSystem) = handleEvent(ResultEvents.SystemSelected(system))
-
-    fun onBandWidthSelected(bandWidth: BandWidth) =
-        handleEvent(ResultEvents.BandWidthSelected(bandWidth))
-
+    fun onBandWidthSelected(bandWidth: BandWidth) = handleEvent(ResultEvents.BandWidthSelected(bandWidth))
     fun onSaveClick() = handleEvent(ResultEvents.SaveClick)
-
     fun onSaveSheetDismiss() = handleEvent(ResultEvents.SaveSheetDismiss)
-
-    fun onSaveSheetNameChanged(name: String) =
-        handleEvent(ResultEvents.SaveSheetNameChanged(name))
-
-    fun onSaveSheetPersonChanged(personId: String) =
-        handleEvent(ResultEvents.SaveSheetPersonChanged(personId))
-
-    fun onSaveSheetHandChanged(hand: com.dynasty.ringsizer.core.common.sizing.Hand) =
-        handleEvent(ResultEvents.SaveSheetHandChanged(hand))
-
-    fun onSaveSheetFingerChanged(finger: com.dynasty.ringsizer.core.common.sizing.Finger) =
-        handleEvent(ResultEvents.SaveSheetFingerChanged(finger))
-
-    fun onSaveSheetNoteChanged(note: String) =
-        handleEvent(ResultEvents.SaveSheetNoteChanged(note))
-
+    fun onSaveSheetNameChanged(name: String) = handleEvent(ResultEvents.SaveSheetNameChanged(name))
+    fun onSaveSheetPersonChanged(personId: String) = handleEvent(ResultEvents.SaveSheetPersonChanged(personId))
+    fun onSaveSheetHandChanged(hand: Hand) = handleEvent(ResultEvents.SaveSheetHandChanged(hand))
+    fun onSaveSheetFingerChanged(finger: Finger) = handleEvent(ResultEvents.SaveSheetFingerChanged(finger))
+    fun onSaveSheetNoteChanged(note: String) = handleEvent(ResultEvents.SaveSheetNoteChanged(note))
     fun onSaveSheetConfirm() = handleEvent(ResultEvents.SaveSheetConfirm)
-
+    fun onReplaceConfirm() = handleEvent(ResultEvents.ReplaceConfirm)
+    fun onReplaceKeepBoth() = handleEvent(ResultEvents.ReplaceKeepBoth)
     fun onNewPersonDialogDismiss() = handleEvent(ResultEvents.NewPersonDialogDismiss)
-
-    fun onNewPersonNameChanged(name: String) =
-        handleEvent(ResultEvents.NewPersonNameChanged(name))
-
+    fun onNewPersonNameChanged(name: String) = handleEvent(ResultEvents.NewPersonNameChanged(name))
     fun onNewPersonConfirm() = handleEvent(ResultEvents.NewPersonConfirm)
-
     fun onSavedSnackbarShown() = handleEvent(ResultEvents.SavedSnackbarShown)
-
     fun onErrorDialogDismiss() = handleEvent(ResultEvents.ErrorDialogDismiss)
 
     // ── Handlers ──────────────────────────────────────────────────────────
@@ -166,28 +138,21 @@ class ResultViewModel(
     private fun handleSystemSelected(system: SizeSystem) {
         val current = _uiState.value.selectedSystem
         if (current == system) return
-
         analytics.logEvent(
             AnalyticsEvent.ResultSystemSwitched(
                 fromSystem = current.name.lowercase(),
                 toSystem = system.name.lowercase()
             )
         )
-
         _uiState.update { it.copy(selectedSystem = system) }
-
         viewModelScope.launch {
             runCatching { setLastResultTabUseCase(system) }
-                .onFailure { e ->
-                    Timber.tag("ResultViewModel").w(e, "Failed to persist last result tab")
-                }
+                .onFailure { e -> Timber.tag("ResultVM").w(e, "Failed to persist tab") }
         }
     }
 
     private fun handleBandWidthSelected(bandWidth: BandWidth) {
-        analytics.logEvent(
-            AnalyticsEvent.ResultBandWidthSelected(bandWidth = bandWidth.name.lowercase())
-        )
+        analytics.logEvent(AnalyticsEvent.ResultBandWidthSelected(bandWidth = bandWidth.name.lowercase()))
         _uiState.update { it.copy(bandWidth = bandWidth) }
     }
 
@@ -199,24 +164,64 @@ class ResultViewModel(
     private fun handlePersonChanged(personId: String) {
         if (personId == SaveSheetState.NEW_PERSON_SENTINEL) {
             _uiState.update {
-                it.copy(
-                    showNewPersonDialog = true,
-                    newPersonName = "",
-                    newPersonError = null
-                )
+                it.copy(showNewPersonDialog = true, newPersonName = "", newPersonError = null)
             }
             return
         }
-        _uiState.update { state ->
-            state.copy(saveSheet = state.saveSheet.copy(personId = personId))
-        }
+        _uiState.update { state -> state.copy(saveSheet = state.saveSheet.copy(personId = personId)) }
     }
 
     private fun handleSaveSheetConfirm() {
         val state = _uiState.value
         if (state.isSaving || state.isSaved) return
 
+        val sheet = state.saveSheet
         _uiState.update { it.copy(isSaving = true) }
+
+        viewModelScope.launch {
+            val existing = runCatching {
+                findExistingSizeUseCase(sheet.personId, sheet.hand, sheet.finger)
+            }.getOrNull()
+
+            if (existing != null) {
+                val personName = state.people.firstOrNull { it.id == sheet.personId }?.name
+                    ?: PersonEntity.ME_DEFAULT_NAME
+                _uiState.update {
+                    it.copy(
+                        isSaving = false,
+                        showReplaceDialog = true,
+                        replaceExistingId = existing.id,
+                        replacePersonName = personName,
+                        replaceHandLabel = buildHandLabel(sheet.hand),
+                        replaceFingerLabel = buildFingerLabel(sheet.finger),
+                        replaceExistingLabel = "US ${RingSizingMath.formatFraction(existing.usSize)}"
+                    )
+                }
+                return@launch
+            }
+            performSave(replaceId = null)
+        }
+    }
+
+    private fun handleReplaceConfirm() {
+        val replaceId = _uiState.value.replaceExistingId
+        _uiState.update { it.copy(showReplaceDialog = false, isSaving = true) }
+        performSave(replaceId = replaceId)
+    }
+
+    private fun handleReplaceKeepBoth() {
+        _uiState.update {
+            it.copy(
+                showReplaceDialog = false,
+                isSaving = true,
+                replaceExistingId = null
+            )
+        }
+        performSave(replaceId = null)
+    }
+
+    private fun performSave(replaceId: String?) {
+        val state = _uiState.value
         val sheet = state.saveSheet
 
         viewModelScope.launch {
@@ -230,23 +235,26 @@ class ResultViewModel(
                 accuracyValueMm = state.accuracyMm,
                 hand = sheet.hand,
                 finger = sheet.finger,
-                note = sheet.note
+                note = sheet.note,
+                replaceId = replaceId
             )
 
             result.fold(
-                onSuccess = { savedEntity ->
+                onSuccess = { entity ->
                     _uiState.update {
                         it.copy(
                             isSaving = false,
                             isSaved = true,
-                            savedSizeId = savedEntity.id,
+                            savedSizeId = entity.id,
                             showSaveSheet = false,
-                            showSavedSnackbar = true
+                            showSavedSnackbar = true,
+                            showReplaceDialog = false,
+                            replaceExistingId = null
                         )
                     }
                     analytics.logEvent(
                         AnalyticsEvent.SizeSaved(
-                            isReplace = false,
+                            isReplace = replaceId != null,
                             method = state.method.name.lowercase(),
                             hand = sheet.hand.name.lowercase(),
                             finger = sheet.finger.name.lowercase(),
@@ -257,13 +265,8 @@ class ResultViewModel(
                     )
                 },
                 onFailure = { e ->
-                    Timber.tag("ResultViewModel").e(e, "Failed to save size")
-                    _uiState.update {
-                        it.copy(
-                            isSaving = false,
-                            showErrorDialog = true
-                        )
-                    }
+                    Timber.tag("ResultVM").e(e, "Failed to save size")
+                    _uiState.update { it.copy(isSaving = false, showErrorDialog = true) }
                 }
             )
         }
@@ -282,13 +285,13 @@ class ResultViewModel(
             val result = createPersonUseCase(name)
             result.fold(
                 onSuccess = { person ->
-                    val updatedPeople = (state.people + person).sortedWith(
+                    val updated = (state.people + person).sortedWith(
                         compareByDescending<PersonEntity> { it.isMe }
                             .thenBy { it.name.lowercase() }
                     )
                     _uiState.update {
                         it.copy(
-                            people = updatedPeople,
+                            people = updated,
                             saveSheet = it.saveSheet.copy(personId = person.id),
                             showNewPersonDialog = false,
                             newPersonName = "",
@@ -297,25 +300,28 @@ class ResultViewModel(
                     }
                 },
                 onFailure = { e ->
-                    Timber.tag("ResultViewModel").e(e, "Failed to create person")
-                    when (e.message) {
-                        ResultRepositoryImpl.ERROR_EMPTY_NAME -> _uiState.update {
-                            it.copy(newPersonError = NewPersonError.EMPTY_NAME)
-                        }
-                        ResultRepositoryImpl.ERROR_DUPLICATE_NAME -> _uiState.update {
-                            it.copy(newPersonError = NewPersonError.DUPLICATE_NAME)
-                        }
-                        else -> _uiState.update {
-                            it.copy(
-                                showNewPersonDialog = false,
-                                newPersonName = "",
-                                newPersonError = null,
-                                showErrorDialog = true
-                            )
-                        }
+                    Timber.tag("ResultVM").e(e, "Failed to create person")
+                    val errorType = when {
+                        e.message?.contains("empty", ignoreCase = true) == true ->
+                            NewPersonError.EMPTY_NAME
+                        else -> NewPersonError.DUPLICATE_NAME
                     }
+                    _uiState.update { it.copy(newPersonError = errorType) }
                 }
             )
         }
+    }
+
+    private fun buildHandLabel(hand: Hand): String = when (hand) {
+        Hand.RIGHT -> "right"
+        Hand.LEFT -> "left"
+    }
+
+    private fun buildFingerLabel(finger: Finger): String = when (finger) {
+        Finger.THUMB -> "thumb"
+        Finger.INDEX -> "index"
+        Finger.MIDDLE -> "middle"
+        Finger.RING -> "ring"
+        Finger.LITTLE -> "little"
     }
 }

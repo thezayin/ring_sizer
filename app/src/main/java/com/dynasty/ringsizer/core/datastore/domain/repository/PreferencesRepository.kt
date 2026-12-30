@@ -22,4 +22,7 @@ interface PreferencesRepository {
 
     suspend fun saveCalibration(data: CalibrationData)
     suspend fun clearCalibration()
+
+    suspend fun getScreenChangeWarnedDensity(): Int
+    suspend fun setScreenChangeWarnedDensity(densityDpi: Int)
 }

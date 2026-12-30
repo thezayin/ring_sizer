@@ -9,11 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dynasty.ringsizer.core.common.sizing.CalibrationReference
-import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import com.dynasty.ringsizer.core.navigation.CalibrationSource
 import com.dynasty.ringsizer.features.calibration.presentation.components.CalibrationScreenContent
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
 
 @Composable
 fun CalibrationScreen(
@@ -22,10 +20,7 @@ fun CalibrationScreen(
     onFinished: (CalibrationReference, Double) -> Unit
 ) {
     val viewModel: CalibrationViewModel = koinViewModel()
-    val preferencesRepository: PreferencesRepository = koinInject()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val settings by preferencesRepository.settings.collectAsStateWithLifecycle(initialValue = null)
-    val hapticsEnabled = settings?.hapticsEnabled ?: true
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
@@ -49,7 +44,6 @@ fun CalibrationScreen(
     CalibrationScreenContent(
         state = state,
         showIntro = source != CalibrationSource.ONBOARDING,
-        hapticsEnabled = hapticsEnabled,
         onBackClick = onBackClick,
         onReferenceSelected = viewModel::onReferenceSelected,
         onCustomWidthChanged = viewModel::onCustomWidthChanged,
@@ -60,7 +54,9 @@ fun CalibrationScreen(
         onSaveClick = { viewModel.onSaveClick(onSaved = onFinished) },
         onSaveAnywayClick = { viewModel.onConfirmScaleWarningSave(onSaved = onFinished) },
         onDismissScaleWarning = viewModel::onDismissScaleWarning,
-        onResetClick = { viewModel.onResetClick() },
+        onResetClick = viewModel::onResetClick,
+        onResetDismiss = viewModel::onResetDismiss,
+        onResetConfirm = viewModel::onResetConfirm,
         onDismissError = viewModel::hideErrorDialog
     )
 }

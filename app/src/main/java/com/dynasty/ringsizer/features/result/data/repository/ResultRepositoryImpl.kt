@@ -1,11 +1,13 @@
 package com.dynasty.ringsizer.features.result.data.repository
 
+import androidx.room.withTransaction
 import com.dynasty.ringsizer.core.common.sizing.BandWidth
 import com.dynasty.ringsizer.core.common.sizing.Finger
 import com.dynasty.ringsizer.core.common.sizing.Hand
 import com.dynasty.ringsizer.core.common.sizing.MeasureMethod
 import com.dynasty.ringsizer.core.common.sizing.RingSizingMath
 import com.dynasty.ringsizer.core.common.sizing.SizeSystem
+import com.dynasty.ringsizer.core.database.RingSizerDatabase
 import com.dynasty.ringsizer.core.database.dao.PersonDao
 import com.dynasty.ringsizer.core.database.dao.SavedSizeDao
 import com.dynasty.ringsizer.core.database.entity.PersonEntity
@@ -18,7 +20,8 @@ import java.util.UUID
 class ResultRepositoryImpl(
     private val savedSizeDao: SavedSizeDao,
     private val personDao: PersonDao,
-    private val preferencesRepository: PreferencesRepository
+    private val preferencesRepository: PreferencesRepository,
+    private val database: RingSizerDatabase
 ) : ResultRepository {
 
     override suspend fun saveSize(
@@ -31,7 +34,8 @@ class ResultRepositoryImpl(
         accuracyValueMm: Double,
         hand: Hand,
         finger: Finger,
-        note: String
+        note: String,
+        replaceId: String?
     ): Result<SavedSizeEntity> = runCatching {
         val now = System.currentTimeMillis()
         val circumferenceMm = RingSizingMath.diameterToCircumferenceMm(diameterMm)
@@ -55,9 +59,26 @@ class ResultRepositoryImpl(
             updatedAt = now
         )
 
-        savedSizeDao.upsert(entity)
+        if (replaceId != null) {
+            database.withTransaction {
+                savedSizeDao.deleteById(replaceId)
+                savedSizeDao.upsert(entity)
+            }
+        } else {
+            savedSizeDao.upsert(entity)
+        }
         entity
     }
+
+    override suspend fun findByPersonHandFinger(
+        personId: String,
+        hand: Hand,
+        finger: Finger
+    ): SavedSizeEntity? = savedSizeDao.getByPersonHandFinger(
+        personId = personId,
+        hand = hand.name,
+        finger = finger.name
+    )
 
     override suspend fun getPeople(): List<PersonEntity> = personDao.getAll()
 

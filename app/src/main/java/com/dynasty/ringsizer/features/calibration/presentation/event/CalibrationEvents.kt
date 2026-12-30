@@ -26,4 +26,8 @@ sealed interface CalibrationEvents {
     data object HideError : CalibrationEvents
     data object ShowScaleWarningDialog : CalibrationEvents
     data object HideScaleWarningDialog : CalibrationEvents
+
+    data object ResetClick : CalibrationEvents
+    data object ResetConfirm : CalibrationEvents
+    data object ResetDismiss : CalibrationEvents
 }

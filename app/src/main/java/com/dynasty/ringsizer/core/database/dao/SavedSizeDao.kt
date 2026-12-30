@@ -26,6 +26,16 @@ interface SavedSizeDao {
     @Query("SELECT * FROM saved_sizes WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): SavedSizeEntity?
 
+    @Query(
+        "SELECT * FROM saved_sizes WHERE person_id = :personId AND hand = :hand AND finger = :finger " +
+                "ORDER BY created_at DESC LIMIT 1"
+    )
+    suspend fun getByPersonHandFinger(
+        personId: String,
+        hand: String,
+        finger: String
+    ): SavedSizeEntity?
+
     @Query("SELECT COUNT(*) FROM saved_sizes")
     fun observeCount(): Flow<Int>
 
@@ -35,21 +45,9 @@ interface SavedSizeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(size: SavedSizeEntity)
 
-    /**
-     * Batch replace. If a size with the same ID already exists it is replaced;
-     * otherwise it is inserted. Foreign key constraints still apply — every
-     * [SavedSizeEntity.personId] must exist in `people` before calling this.
-     */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(sizes: List<SavedSizeEntity>)
 
-    /**
-     * @deprecated IGNORE does not cover foreign key violations, so this throws
-     *     [android.database.sqlite.SQLiteConstraintException] if any size
-     *     references a missing person. Use [upsert] or [upsertAll] after
-     *     resolving people, or go through
-     *     [com.dynasty.ringsizer.core.database.backup.BackupRestoreHandler].
-     */
     @Deprecated("Use upsert/upsertAll with resolved person IDs.")
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIgnore(sizes: List<SavedSizeEntity>)
@@ -68,14 +66,4 @@ interface SavedSizeDao {
 
     @Query("DELETE FROM saved_sizes")
     suspend fun deleteAll()
-
-    @Query(
-        "SELECT * FROM saved_sizes WHERE person_id = :personId AND hand = :hand AND finger = :finger " +
-                "ORDER BY created_at DESC LIMIT 1"
-    )
-    suspend fun getByPersonHandFinger(
-        personId: String,
-        hand: String,
-        finger: String
-    ): SavedSizeEntity?
 }

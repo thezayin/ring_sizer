@@ -18,4 +18,8 @@ sealed interface MatchRingEvents {
     data object ShowKeypad : MatchRingEvents
     data object HideKeypad : MatchRingEvents
     data class KeypadConfirmed(val diameterMm: Double) : MatchRingEvents
+
+    data class ScreenChangedDetected(val newDensity: Int) : MatchRingEvents
+    data object ScreenChangedDismiss : MatchRingEvents
+    data object ScreenChangedCalibrate : MatchRingEvents
 }

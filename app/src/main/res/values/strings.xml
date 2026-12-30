@@ -536,12 +536,6 @@
     <string name="screen_changed_calibrate">Calibrate again</string>
     <string name="screen_changed_not_now">Not now</string>
 
-    <!-- Reset calibration (new) -->
-    <string name="reset_calibration_title">Reset calibration?</string>
-    <string name="reset_calibration_body">Measurements will use an estimate (about ±1.0 mm) until you calibrate again. Your saved sizes are not changed.</string>
-    <string name="reset_calibration_cancel">Cancel</string>
-    <string name="reset_calibration_confirm">Reset</string>
-
     <!-- Replace saved size (new) -->
     <string name="replace_size_title_fmt">Replace %1$s\'s size?</string>
     <string name="replace_size_body_fmt">%1$s already has a saved size for %2$s %3$s (US %4$s). Replace it with this one, or keep both.</string>
@@ -639,4 +633,9 @@
     <string name="gift_mode_picker_body">The best gift size comes from a ring they already wear. Choose how you\'ll get it.</string>
     <string name="gift_mode_option_match">Measure a ring they own</string>
     <string name="gift_mode_option_ask">Find a size without asking</string>
+
+    <string name="reset_calibration_title">Reset calibration?</string>
+    <string name="reset_calibration_body">Measurements will use an estimate (about ±1.0 mm) until you calibrate again. Your saved sizes are not changed.</string>
+    <string name="reset_calibration_cancel">Cancel</string>
+    <string name="reset_calibration_confirm">Reset</string>
 </resources>

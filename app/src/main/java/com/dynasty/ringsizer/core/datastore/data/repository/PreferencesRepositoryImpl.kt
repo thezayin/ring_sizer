@@ -21,6 +21,7 @@ import com.dynasty.ringsizer.core.datastore.domain.model.CalibrationData
 import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import timber.log.Timber
 import java.io.IOException
@@ -35,12 +36,6 @@ class PreferencesRepositoryImpl(
 
     private val dataStore = context.ringSizerDataStore
 
-    /**
-     * If the DataStore file cannot be read (corrupt, missing, disk error),
-     * emit [emptyPreferences] so every key falls back to its default.
-     * Without this the flow would terminate and `MainActivity` would stay
-     * on `return@Scaffold` forever.
-     */
     override val settings: Flow<AppSettings> = dataStore.data
         .catch { e ->
             if (e is IOException) {
@@ -153,6 +148,16 @@ class PreferencesRepositoryImpl(
         }
     }
 
+    override suspend fun getScreenChangeWarnedDensity(): Int {
+        return runCatching {
+            dataStore.data.first()[Keys.SCREEN_CHANGE_WARNED_DENSITY] ?: 0
+        }.getOrDefault(0)
+    }
+
+    override suspend fun setScreenChangeWarnedDensity(densityDpi: Int) {
+        dataStore.edit { it[Keys.SCREEN_CHANGE_WARNED_DENSITY] = densityDpi }
+    }
+
     private object Keys {
         val WELCOME_SEEN = booleanPreferencesKey("welcome_seen")
         val DEFAULT_SIZE_SYSTEM = stringPreferencesKey("default_size_system")
@@ -169,5 +174,7 @@ class PreferencesRepositoryImpl(
         val CAL_TIMESTAMP_MILLIS = longPreferencesKey("cal_timestamp_millis")
         val CAL_SCREEN_WIDTH_PX = intPreferencesKey("cal_screen_width_px")
         val CAL_SCREEN_DENSITY_DPI = intPreferencesKey("cal_screen_density_dpi")
+
+        val SCREEN_CHANGE_WARNED_DENSITY = intPreferencesKey("screen_change_warned_density")
     }
 }

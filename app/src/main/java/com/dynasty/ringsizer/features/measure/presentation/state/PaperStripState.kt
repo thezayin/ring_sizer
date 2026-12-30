@@ -10,6 +10,8 @@ data class PaperStripState(
     val circumferenceMm: Double = 54.4,
     val dontShowStepsAgain: Boolean = false,
     val showUnlikelyDialog: Boolean = false,
+    val showScreenChangedDialog: Boolean = false,
+    val pendingDensityChange: Int = 0,
     val sizingConfig: SizingConfig = SizingConfig.DEFAULT
 ) {
     val diameterMm: Double
