@@ -28,6 +28,12 @@ data class ResultState(
     val showNewPersonDialog: Boolean = false,
     val newPersonName: String = "",
     val newPersonError: NewPersonError? = null,
+    val showReplaceDialog: Boolean = false,
+    val replaceExistingId: String? = null,
+    val replacePersonName: String = "",
+    val replaceHandLabel: String = "",
+    val replaceFingerLabel: String = "",
+    val replaceExistingLabel: String = "",
     val showSavedSnackbar: Boolean = false,
     val showErrorDialog: Boolean = false
 ) {

@@ -20,8 +20,15 @@ interface ResultRepository {
         accuracyValueMm: Double,
         hand: Hand,
         finger: Finger,
-        note: String
+        note: String,
+        replaceId: String? = null
     ): Result<SavedSizeEntity>
+
+    suspend fun findByPersonHandFinger(
+        personId: String,
+        hand: Hand,
+        finger: Finger
+    ): SavedSizeEntity?
 
     suspend fun getPeople(): List<PersonEntity>
 

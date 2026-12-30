@@ -20,7 +20,8 @@ class SaveSizeUseCase(
         accuracyValueMm: Double,
         hand: Hand,
         finger: Finger,
-        note: String
+        note: String,
+        replaceId: String? = null
     ): Result<SavedSizeEntity> = repository.saveSize(
         name = name,
         personId = personId,
@@ -31,6 +32,7 @@ class SaveSizeUseCase(
         accuracyValueMm = accuracyValueMm,
         hand = hand,
         finger = finger,
-        note = note
+        note = note,
+        replaceId = replaceId
     )
 }

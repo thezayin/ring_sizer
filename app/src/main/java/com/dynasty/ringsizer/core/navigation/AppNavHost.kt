@@ -1,19 +1,7 @@
 package com.dynasty.ringsizer.core.navigation
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -114,20 +102,12 @@ fun AppNavHost(
 
         composable<Route.Home> {
             HomeScreen(
-                onSettingsClick = {
-                    navController.navigate(Route.Settings)
-                },
+                onSettingsClick = { navController.navigate(Route.Settings) },
                 onCalibrateClick = {
-                    navController.navigate(
-                        Route.Calibration(source = CalibrationSource.HOME)
-                    )
+                    navController.navigate(Route.Calibration(source = CalibrationSource.HOME))
                 },
-                onSavedSizeClick = { id ->
-                    navController.navigate(Route.SizeDetail(id))
-                },
-                onMatchRingClick = {
-                    navController.navigate(Route.MatchRing)
-                },
+                onSavedSizeClick = { id -> navController.navigate(Route.SizeDetail(id)) },
+                onMatchRingClick = { navController.navigate(Route.MatchRing) },
                 onPaperStripClick = { skipSteps ->
                     if (skipSteps) {
                         navController.navigate(Route.PaperStripMeasure)
@@ -135,15 +115,9 @@ fun AppNavHost(
                         navController.navigate(Route.PaperStripSteps)
                     }
                 },
-                onSavedSizesClick = {
-                    navController.navigate(Route.SavedSizes)
-                },
-                onGiftModeClick = {
-                    navController.navigate(Route.GiftMode)
-                },
-                onGuideClick = {
-                    navController.navigate(Route.GuideAndTools)
-                }
+                onSavedSizesClick = { navController.navigate(Route.SavedSizes) },
+                onGiftModeClick = { navController.navigate(Route.GiftMode) },
+                onGuideClick = { navController.navigate(Route.GuideAndTools) }
             )
         }
 
@@ -160,9 +134,7 @@ fun AppNavHost(
                     )
                 },
                 onCalibrateClick = {
-                    navController.navigate(
-                        Route.Calibration(source = CalibrationSource.HOME)
-                    )
+                    navController.navigate(Route.Calibration(source = CalibrationSource.HOME))
                 }
             )
         }
@@ -170,9 +142,7 @@ fun AppNavHost(
         composable<Route.PaperStripSteps> {
             PaperStripStepsScreen(
                 onBackClick = { navController.popBackStack() },
-                onReadyClick = {
-                    navController.navigate(Route.PaperStripMeasure)
-                }
+                onReadyClick = { navController.navigate(Route.PaperStripMeasure) }
             )
         }
 
@@ -197,9 +167,7 @@ fun AppNavHost(
                     )
                 },
                 onCalibrateClick = {
-                    navController.navigate(
-                        Route.Calibration(source = CalibrationSource.HOME)
-                    )
+                    navController.navigate(Route.Calibration(source = CalibrationSource.HOME))
                 }
             )
         }
@@ -210,30 +178,18 @@ fun AppNavHost(
                 diameterMm = route.diameterMm,
                 isCalibrated = route.isCalibrated,
                 method = route.method,
-                onCloseClick = {
-                    navController.popBackStack<Route.Home>(inclusive = false)
-                },
-                onShareClick = { data ->
-                    navController.navigate(Route.Export.forInline(data))
-                },
-                onSnackbarViewClick = { sizeId ->
-                    navController.navigate(Route.SizeDetail(sizeId))
-                }
+                onCloseClick = { navController.popBackStack<Route.Home>(inclusive = false) },
+                onShareClick = { data -> navController.navigate(Route.Export.forInline(data)) },
+                onSnackbarViewClick = { sizeId -> navController.navigate(Route.SizeDetail(sizeId)) }
             )
         }
 
         composable<Route.SavedSizes> {
             SavedSizesScreen(
                 onBackClick = { navController.popBackStack() },
-                onSizeClick = { sizeId ->
-                    navController.navigate(Route.SizeDetail(sizeId))
-                },
-                onPeopleClick = {
-                    navController.navigate(Route.People)
-                },
-                onExportClick = { ids ->
-                    navController.navigate(Route.Export.forSavedIds(ids))
-                },
+                onSizeClick = { sizeId -> navController.navigate(Route.SizeDetail(sizeId)) },
+                onPeopleClick = { navController.navigate(Route.People) },
+                onExportClick = { ids -> navController.navigate(Route.Export.forSavedIds(ids)) },
                 onMeasureNowClick = {
                     navController.navigate(Route.Home) {
                         popUpTo<Route.Home> { inclusive = true }
@@ -250,29 +206,19 @@ fun AppNavHost(
                 onBackClick = { navController.popBackStack() },
                 onMeasureAgainClick = { method ->
                     when (method) {
-                        MeasureMethod.MATCH_RING -> {
-                            navController.navigate(Route.MatchRing)
-                        }
-                        MeasureMethod.PAPER_STRIP -> {
-                            navController.navigate(Route.PaperStripMeasure)
-                        }
+                        MeasureMethod.MATCH_RING -> navController.navigate(Route.MatchRing)
+                        MeasureMethod.PAPER_STRIP -> navController.navigate(Route.PaperStripMeasure)
                     }
                 },
-                onShareClick = {
-                    navController.navigate(Route.Export.forSingleSaved(route.sizeId))
-                }
+                onShareClick = { navController.navigate(Route.Export.forSingleSaved(route.sizeId)) }
             )
         }
 
         composable<Route.People> {
             PeopleScreen(
                 onBackClick = { navController.popBackStack() },
-                onPersonClick = { personId ->
-                    navController.navigate(Route.ProfileEdit(personId))
-                },
-                onAddPersonClick = {
-                    navController.navigate(Route.ProfileEdit(null))
-                }
+                onPersonClick = { personId -> navController.navigate(Route.ProfileEdit(personId)) },
+                onAddPersonClick = { navController.navigate(Route.ProfileEdit(null)) }
             )
         }
 
@@ -287,13 +233,9 @@ fun AppNavHost(
         composable<Route.GiftMode> {
             GiftModeScreen(
                 onBackClick = { navController.popBackStack() },
-                onMeasureRingClick = {
-                    navController.navigate(Route.MatchRing)
-                },
+                onMeasureRingClick = { navController.navigate(Route.MatchRing) },
                 onSecretGuideClick = {
-                    navController.navigate(
-                        Route.GuideArticle(GuideArticles.ID_SECRET_SIZE)
-                    )
+                    navController.navigate(Route.GuideArticle(GuideArticles.ID_SECRET_SIZE))
                 }
             )
         }
@@ -301,15 +243,9 @@ fun AppNavHost(
         composable<Route.GuideAndTools> {
             GuideAndToolsScreen(
                 onBackClick = { navController.popBackStack() },
-                onGuideClick = { articleId ->
-                    navController.navigate(Route.GuideArticle(articleId))
-                },
-                onConverterClick = {
-                    navController.navigate(Route.Converter)
-                },
-                onWidthGuideClick = {
-                    navController.navigate(Route.WidthGuide)
-                }
+                onGuideClick = { articleId -> navController.navigate(Route.GuideArticle(articleId)) },
+                onConverterClick = { navController.navigate(Route.Converter) },
+                onWidthGuideClick = { navController.navigate(Route.WidthGuide) }
             )
         }
 
@@ -318,9 +254,7 @@ fun AppNavHost(
             GuideArticleScreen(
                 articleId = route.articleId,
                 onBackClick = { navController.popBackStack() },
-                onRelatedClick = { articleId ->
-                    navController.navigate(Route.GuideArticle(articleId))
-                },
+                onRelatedClick = { articleId -> navController.navigate(Route.GuideArticle(articleId)) },
                 onMeasureNowClick = {
                     navController.navigate(Route.Home) {
                         popUpTo<Route.Home> { inclusive = true }
@@ -331,15 +265,11 @@ fun AppNavHost(
         }
 
         composable<Route.Converter> {
-            ConverterScreen(
-                onBackClick = { navController.popBackStack() }
-            )
+            ConverterScreen(onBackClick = { navController.popBackStack() })
         }
 
         composable<Route.WidthGuide> {
-            WidthGuideScreen(
-                onBackClick = { navController.popBackStack() }
-            )
+            WidthGuideScreen(onBackClick = { navController.popBackStack() })
         }
 
         composable<Route.Export> { backStackEntry ->
@@ -355,58 +285,14 @@ fun AppNavHost(
             SettingsScreen(
                 onBackClick = { navController.popBackStack() },
                 onNavigateToCalibration = {
-                    navController.navigate(
-                        Route.Calibration(source = CalibrationSource.SETTINGS)
-                    )
+                    navController.navigate(Route.Calibration(source = CalibrationSource.SETTINGS))
                 },
-                onNavigateToAbout = {
-                    navController.navigate(Route.About)
-                }
+                onNavigateToAbout = { navController.navigate(Route.About) }
             )
         }
 
         composable<Route.About> {
-            AboutScreen(
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-
-        composable<Route.Placeholder> { backStackEntry ->
-            val route = backStackEntry.toRoute<Route.Placeholder>()
-            PlaceholderScreen(
-                title = route.title,
-                onBackClick = { navController.popBackStack() }
-            )
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(
-    title: String,
-    onBackClick: () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        Button(
-            onClick = onBackClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.onBackground,
-                contentColor = MaterialTheme.colorScheme.background
-            )
-        ) {
-            Text(text = "Back")
+            AboutScreen(onBackClick = { navController.popBackStack() })
         }
     }
 }

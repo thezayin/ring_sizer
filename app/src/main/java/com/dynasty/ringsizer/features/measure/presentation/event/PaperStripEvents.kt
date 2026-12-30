@@ -14,4 +14,8 @@ sealed interface PaperStripEvents {
     data class SkipStepsLoaded(val skip: Boolean) : PaperStripEvents
     data object ShowUnlikelyDialog : PaperStripEvents
     data object HideUnlikelyDialog : PaperStripEvents
+
+    data class ScreenChangedDetected(val newDensity: Int) : PaperStripEvents
+    data object ScreenChangedDismiss : PaperStripEvents
+    data object ScreenChangedCalibrate : PaperStripEvents
 }

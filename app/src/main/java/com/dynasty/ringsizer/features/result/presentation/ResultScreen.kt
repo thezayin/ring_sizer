@@ -40,6 +40,8 @@ fun ResultScreen(
         onSaveSheetFingerChanged = viewModel::onSaveSheetFingerChanged,
         onSaveSheetNoteChanged = viewModel::onSaveSheetNoteChanged,
         onSaveSheetConfirm = viewModel::onSaveSheetConfirm,
+        onReplaceConfirm = viewModel::onReplaceConfirm,
+        onReplaceKeepBoth = viewModel::onReplaceKeepBoth,
         onNewPersonDialogDismiss = viewModel::onNewPersonDialogDismiss,
         onNewPersonNameChanged = viewModel::onNewPersonNameChanged,
         onNewPersonConfirm = viewModel::onNewPersonConfirm,

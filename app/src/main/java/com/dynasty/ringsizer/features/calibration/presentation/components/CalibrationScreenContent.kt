@@ -1,7 +1,7 @@
 package com.dynasty.ringsizer.features.calibration.presentation.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -33,8 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -46,13 +43,9 @@ import com.dynasty.ringsizer.R
 import com.dynasty.ringsizer.core.common.sizing.CalibrationReference
 import com.dynasty.ringsizer.core.designsystem.components.DialogAction
 import com.dynasty.ringsizer.core.designsystem.components.DialogActionStyle
-import com.dynasty.ringsizer.core.designsystem.components.DialogTone
 import com.dynasty.ringsizer.core.designsystem.components.RingSizerDialog
-import com.dynasty.ringsizer.core.designsystem.components.SegmentedControl
 import com.dynasty.ringsizer.core.designsystem.components.StepperCircleButton
-import com.dynasty.ringsizer.core.designsystem.theme.ringSizerColors
 import com.dynasty.ringsizer.features.calibration.presentation.state.CalibrationState
-import java.util.Locale
 
 private enum class CalibrationMode { CARD, COIN, OBJECT }
 
@@ -71,40 +64,30 @@ fun CalibrationScreenContent(
     onSaveAnywayClick: () -> Unit,
     onDismissScaleWarning: () -> Unit,
     onResetClick: () -> Unit,
+    onResetDismiss: () -> Unit,
+    onResetConfirm: () -> Unit,
     onDismissError: () -> Unit,
-    modifier: Modifier = Modifier,
-    hapticsEnabled: Boolean = true
+    modifier: Modifier = Modifier
 ) {
-    val extended = MaterialTheme.ringSizerColors
-    val ink = MaterialTheme.colorScheme.onBackground
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    val haptics = LocalHapticFeedback.current
-
     if (state.isError) {
-        AlertDialog(
-            onDismissRequest = onDismissError,
-            containerColor = extended.card,
-            title = { Text(text = stringResource(R.string.calibration_error_title)) },
-            text = { Text(text = stringResource(R.string.calibration_error_fallback)) },
-            confirmButton = {
-                TextButton(onClick = onDismissError) {
-                    Text(
-                        text = stringResource(R.string.calibration_error_dismiss),
-                        color = ink,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
+        RingSizerDialog(
+            title = stringResource(R.string.calibration_error_title),
+            body = stringResource(R.string.calibration_error_fallback),
+            actions = listOf(
+                DialogAction(
+                    label = stringResource(R.string.error_close),
+                    style = DialogActionStyle.Text,
+                    onClick = onDismissError
+                )
+            ),
+            onDismiss = onDismissError
         )
     }
 
     if (state.showScaleWarningDialog) {
-        val pxPerMmStr = String.format(Locale.getDefault(), "%.2f px/mm", state.pxPerMm)
         RingSizerDialog(
             title = stringResource(R.string.calibration_scale_warning_title),
-            body = stringResource(R.string.calibration_warning_range),
-            tone = DialogTone.WARNING,
-            highlightText = if (state.pxPerMm > 0.0) pxPerMmStr else null,
+            body = stringResource(R.string.calibration_scale_warning_body),
             actions = listOf(
                 DialogAction(
                     label = stringResource(R.string.calibration_scale_warning_go_back),
@@ -121,6 +104,27 @@ fun CalibrationScreenContent(
         )
     }
 
+    if (state.showResetDialog) {
+        RingSizerDialog(
+            title = stringResource(R.string.reset_calibration_title),
+            body = stringResource(R.string.reset_calibration_body),
+            actions = listOf(
+                DialogAction(
+                    label = stringResource(R.string.reset_calibration_cancel),
+                    style = DialogActionStyle.Main,
+                    onClick = onResetDismiss
+                ),
+                DialogAction(
+                    label = stringResource(R.string.reset_calibration_confirm),
+                    style = DialogActionStyle.Destructive,
+                    onClick = onResetConfirm
+                )
+            ),
+            onDismiss = onResetDismiss,
+            dismissOnOutside = false
+        )
+    }
+
     val activeMode = when (state.selectedReference) {
         CalibrationReference.PAYMENT_CARD -> CalibrationMode.CARD
         CalibrationReference.KNOWN_OBJECT -> CalibrationMode.OBJECT
@@ -134,95 +138,42 @@ fun CalibrationScreenContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 22.dp, end = 22.dp, bottom = 24.dp)
+                .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
         ) {
-            // Top bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .height(56.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 IconButton(
                     onClick = onBackClick,
-                    modifier = Modifier.size(44.dp)
+                    modifier = Modifier.size(48.dp)
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_arrow_back),
                         contentDescription = stringResource(R.string.calibration_back_cd),
-                        tint = ink
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
                 Text(
                     text = stringResource(R.string.calibration_title),
-                    fontSize = 17.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = (-0.2).sp,
-                    color = ink,
-                    modifier = Modifier.weight(1f)
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
-
-                val (pillBg, pillContent, pillText) = when {
-                    state.isScaleUnusual -> Triple(
-                        extended.amberSoft,
-                        extended.amber,
-                        "Check scale"
-                    )
-                    state.isCalibrated -> Triple(
-                        extended.emeraldSoft,
-                        extended.emerald,
-                        stringResource(R.string.calibration_status_done)
-                    )
-                    state.hasAdjusted -> Triple(
-                        extended.goldSoft,
-                        extended.goldDeep,
-                        stringResource(R.string.calibration_status_adjusted)
-                    )
-                    else -> Triple(
-                        MaterialTheme.colorScheme.surface,
-                        muted,
-                        stringResource(R.string.calibration_status_not_yet)
-                    )
-                }
-
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(100.dp))
-                        .background(pillBg)
-                        .padding(horizontal = 10.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .clip(CircleShape)
-                            .background(pillContent)
-                    )
-                    Text(
-                        text = pillText,
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = pillContent,
-                        maxLines = 1
-                    )
-                }
             }
 
-            // Middle scrollable content
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
                     .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 if (showIntro) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.padding(top = 4.dp)
-                    ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = stringResource(
                                 when (activeMode) {
@@ -231,11 +182,11 @@ fun CalibrationScreenContent(
                                     CalibrationMode.OBJECT -> R.string.calibration_heading_object
                                 }
                             ),
-                            fontSize = 26.sp,
-                            lineHeight = 30.sp,
+                            fontSize = 30.sp,
+                            lineHeight = 34.sp,
                             fontWeight = FontWeight.Light,
-                            letterSpacing = (-0.5).sp,
-                            color = ink
+                            letterSpacing = (-0.6).sp,
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
                             text = stringResource(
@@ -245,16 +196,14 @@ fun CalibrationScreenContent(
                                     CalibrationMode.OBJECT -> R.string.calibration_body_object
                                 }
                             ),
-                            fontSize = 14.sp,
-                            lineHeight = 20.5.sp,
-                            color = muted
+                            fontSize = 15.sp,
+                            lineHeight = 22.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
-                // Animated segmented control
-                SegmentedControl(
-                    options = CalibrationMode.entries.toList(),
+                CalibrationModeSegmentedControl(
                     selected = activeMode,
                     onSelect = { mode ->
                         val nextRef = when (mode) {
@@ -263,19 +212,9 @@ fun CalibrationScreenContent(
                             CalibrationMode.OBJECT -> CalibrationReference.KNOWN_OBJECT
                         }
                         onReferenceSelected(nextRef)
-                    },
-                    label = { mode ->
-                        stringResource(
-                            when (mode) {
-                                CalibrationMode.CARD -> R.string.calibration_seg_card
-                                CalibrationMode.COIN -> R.string.calibration_seg_coin
-                                CalibrationMode.OBJECT -> R.string.calibration_seg_object
-                            }
-                        )
                     }
                 )
 
-                // Coin chips + UK £1 hint
                 if (activeMode == CalibrationMode.COIN) {
                     CalibrationReferenceChipRow(
                         selected = state.selectedReference,
@@ -284,98 +223,59 @@ fun CalibrationScreenContent(
                     if (state.selectedReference == CalibrationReference.UK_1_POUND) {
                         Text(
                             text = stringResource(R.string.calibration_uk_pound_hint),
-                            fontSize = 12.5.sp,
-                            color = extended.goldDeep,
-                            fontWeight = FontWeight.Medium
+                            fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
-                // Custom width input with unit toggle
                 if (activeMode == CalibrationMode.OBJECT) {
-                    Surface(
-                        shape = RoundedCornerShape(18.dp),
-                        color = extended.card,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                    ) {
-                        OutlinedTextField(
-                            value = state.customWidthInput,
-                            onValueChange = onCustomWidthChanged,
-                            label = { Text(stringResource(R.string.calibration_custom_width_label)) },
-                            placeholder = { Text(stringResource(R.string.calibration_custom_width_hint)) },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            trailingIcon = {
-                                TextButton(onClick = onObjectWidthUnitToggled) {
-                                    Text(
-                                        text = stringResource(
-                                            if (state.isCustomWidthInInches) R.string.unit_in
-                                            else R.string.unit_mm
-                                        ),
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = extended.goldDeep
-                                    )
-                                }
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 8.dp)
-                        )
-                    }
-                }
-
-                // Elevated calibration canvas card
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(26.dp),
-                    color = extended.card,
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = if (state.isScaleUnusual) extended.amber else MaterialTheme.colorScheme.outline
-                    ),
-                    shadowElevation = 2.dp
-                ) {
-                    Box(modifier = Modifier.padding(vertical = 12.dp)) {
-                        CalibrationObjectCanvas(
-                            reference = state.selectedReference,
-                            referenceMm = state.activeReferenceMm,
-                            objectWidthPx = state.objectWidthPx,
-                            pxPerMm = state.pxPerMm,
-                            hapticsEnabled = hapticsEnabled,
-                            onObjectWidthPxChanged = onObjectWidthPxChanged
-                        )
-                    }
-                }
-
-                // Verification bar inside soft tinted card
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
-                    color = if (state.isScaleUnusual) extended.amberSoft else extended.card,
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = if (state.isScaleUnusual) Color.Transparent else MaterialTheme.colorScheme.outline
+                    OutlinedTextField(
+                        value = state.customWidthInput,
+                        onValueChange = onCustomWidthChanged,
+                        label = { Text(stringResource(R.string.calibration_custom_width_label)) },
+                        placeholder = { Text(stringResource(R.string.calibration_custom_width_hint)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        trailingIcon = {
+                            TextButton(onClick = onObjectWidthUnitToggled) {
+                                Text(
+                                    text = stringResource(
+                                        if (state.isCustomWidthInInches) R.string.unit_in
+                                        else R.string.unit_mm
+                                    ),
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onBackground
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
                     )
-                ) {
-                    Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-                        CalibrationVerificationBar(
-                            verificationLinePx = state.verificationLinePx,
-                            pxPerMm = state.pxPerMm,
-                            isScaleUnusual = state.isScaleUnusual
-                        )
-                    }
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.weight(1f))
+
+                CalibrationObjectCanvas(
+                    reference = state.selectedReference,
+                    referenceMm = state.activeReferenceMm,
+                    objectWidthPx = state.objectWidthPx,
+                    pxPerMm = state.pxPerMm,
+                    onObjectWidthPxChanged = onObjectWidthPxChanged
+                )
+
+                CalibrationVerificationBar(
+                    verificationLinePx = state.verificationLinePx,
+                    pxPerMm = state.pxPerMm,
+                    isScaleUnusual = state.isScaleUnusual
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
             }
 
-            // Bottom controls
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -385,18 +285,12 @@ fun CalibrationScreenContent(
                     StepperCircleButton(
                         symbol = "−",
                         contentDescription = stringResource(R.string.calibration_decrease_cd),
-                        onClick = {
-                            if (hapticsEnabled) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onNudgePx(-2f)
-                        }
+                        onClick = { onNudgePx(-2f) }
                     )
                     Text(
                         text = stringResource(R.string.calibration_fine_adjust),
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = muted,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .padding(horizontal = 24.dp)
@@ -405,12 +299,7 @@ fun CalibrationScreenContent(
                     StepperCircleButton(
                         symbol = "+",
                         contentDescription = stringResource(R.string.calibration_increase_cd),
-                        onClick = {
-                            if (hapticsEnabled) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            onNudgePx(2f)
-                        }
+                        onClick = { onNudgePx(2f) }
                     )
                 }
 
@@ -421,29 +310,54 @@ fun CalibrationScreenContent(
                     ) {
                         Text(
                             text = stringResource(R.string.calibration_reset_adjustment),
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = extended.goldDeep
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val dotColor = when {
+                        state.isCalibrated -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                    val statusText = when {
+                        state.isCalibrated -> stringResource(R.string.calibration_status_done)
+                        state.hasAdjusted -> stringResource(R.string.calibration_status_adjusted)
+                        else -> stringResource(R.string.calibration_status_not_yet)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(dotColor)
+                    )
+                    Text(
+                        text = statusText,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
 
                 Button(
                     onClick = onSaveClick,
                     enabled = state.canSave,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = ink,
+                        containerColor = MaterialTheme.colorScheme.onBackground,
                         contentColor = MaterialTheme.colorScheme.background
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
+                        .height(56.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.calibration_done),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Medium
                     )
                 }
 
@@ -452,15 +366,58 @@ fun CalibrationScreenContent(
                         onClick = onResetClick,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
-                            .height(44.dp)
+                            .height(48.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.calibration_reset),
-                            color = extended.coral,
-                            fontSize = 14.5.sp,
-                            fontWeight = FontWeight.SemiBold
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 15.sp
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CalibrationModeSegmentedControl(
+    selected: CalibrationMode,
+    onSelect: (CalibrationMode) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        CalibrationMode.entries.forEach { mode ->
+            val isSelected = mode == selected
+            val labelRes = when (mode) {
+                CalibrationMode.CARD -> R.string.calibration_seg_card
+                CalibrationMode.COIN -> R.string.calibration_seg_coin
+                CalibrationMode.OBJECT -> R.string.calibration_seg_object
+            }
+            Surface(
+                onClick = { onSelect(mode) },
+                shape = RoundedCornerShape(9.dp),
+                color = if (isSelected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(44.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(labelRes),
+                        fontSize = 15.sp,
+                        fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.onBackground
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
                 }
             }
         }

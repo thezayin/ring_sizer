@@ -10,6 +10,8 @@ data class MatchRingState(
     val diameterMm: Double = RingSizingMath.DEFAULT_DIAMETER_MM,
     val showUnlikelyDialog: Boolean = false,
     val showKeypad: Boolean = false,
+    val showScreenChangedDialog: Boolean = false,
+    val pendingDensityChange: Int = 0,
     val sizingConfig: SizingConfig = SizingConfig.DEFAULT
 ) {
     val circleDiameterPx: Float

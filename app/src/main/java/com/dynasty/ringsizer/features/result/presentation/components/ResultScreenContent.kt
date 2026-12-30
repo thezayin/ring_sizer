@@ -9,22 +9,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.dynasty.ringsizer.R
 import com.dynasty.ringsizer.core.common.export.InlineResultData
@@ -32,8 +27,10 @@ import com.dynasty.ringsizer.core.common.sizing.BandWidth
 import com.dynasty.ringsizer.core.common.sizing.Finger
 import com.dynasty.ringsizer.core.common.sizing.Hand
 import com.dynasty.ringsizer.core.common.sizing.SizeSystem
+import com.dynasty.ringsizer.core.designsystem.components.DialogAction
+import com.dynasty.ringsizer.core.designsystem.components.DialogActionStyle
+import com.dynasty.ringsizer.core.designsystem.components.RingSizerDialog
 import com.dynasty.ringsizer.core.designsystem.components.SegmentedControl
-import com.dynasty.ringsizer.core.designsystem.theme.ringSizerColors
 import com.dynasty.ringsizer.features.result.presentation.state.ResultState
 
 @Composable
@@ -52,6 +49,8 @@ fun ResultScreenContent(
     onSaveSheetFingerChanged: (Finger) -> Unit,
     onSaveSheetNoteChanged: (String) -> Unit,
     onSaveSheetConfirm: () -> Unit,
+    onReplaceConfirm: () -> Unit,
+    onReplaceKeepBoth: () -> Unit,
     onNewPersonDialogDismiss: () -> Unit,
     onNewPersonNameChanged: (String) -> Unit,
     onNewPersonConfirm: () -> Unit,
@@ -78,20 +77,46 @@ fun ResultScreenContent(
     }
 
     if (state.showErrorDialog) {
-        AlertDialog(
-            onDismissRequest = onErrorDialogDismiss,
-            containerColor = MaterialTheme.ringSizerColors.card,
-            title = { Text(text = stringResource(R.string.save_error_title)) },
-            text = { Text(text = stringResource(R.string.save_error_body)) },
-            confirmButton = {
-                TextButton(onClick = onErrorDialogDismiss) {
-                    Text(
-                        text = stringResource(R.string.save_sheet_cancel),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
+        RingSizerDialog(
+            title = stringResource(R.string.save_error_title),
+            body = stringResource(R.string.save_error_body),
+            actions = listOf(
+                DialogAction(
+                    label = stringResource(R.string.error_close),
+                    style = DialogActionStyle.Text,
+                    onClick = onErrorDialogDismiss
+                )
+            ),
+            onDismiss = onErrorDialogDismiss
+        )
+    }
+
+    if (state.showReplaceDialog) {
+        RingSizerDialog(
+            title = stringResource(
+                R.string.replace_size_title_fmt,
+                state.replacePersonName
+            ),
+            body = stringResource(
+                R.string.replace_size_body_fmt,
+                state.replacePersonName,
+                state.replaceHandLabel,
+                state.replaceFingerLabel,
+                state.replaceExistingLabel
+            ),
+            actions = listOf(
+                DialogAction(
+                    label = stringResource(R.string.replace_size_replace),
+                    style = DialogActionStyle.Main,
+                    onClick = onReplaceConfirm
+                ),
+                DialogAction(
+                    label = stringResource(R.string.replace_size_keep_both),
+                    style = DialogActionStyle.Text,
+                    onClick = onReplaceKeepBoth
+                )
+            ),
+            onDismiss = onReplaceKeepBoth
         )
     }
 
@@ -116,7 +141,7 @@ fun ResultScreenContent(
                     .fillMaxWidth()
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 22.dp)
+                    .padding(horizontal = 24.dp)
             ) {
                 ResultHero(
                     conversion = conversion,
@@ -124,7 +149,7 @@ fun ResultScreenContent(
                     likelyRange = state.likelyRange
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 SegmentedControl(
                     options = SizeSystem.entries.toList(),
@@ -133,14 +158,14 @@ fun ResultScreenContent(
                     label = { stringResource(it.labelRes) }
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 ResultAlsoInLine(
                     conversion = conversion,
                     selectedSystem = state.selectedSystem
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 ResultDetailRows(
                     diameterMm = state.diameterMm,
@@ -150,7 +175,7 @@ fun ResultScreenContent(
                     accuracyMm = state.accuracyMm
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 ResultBandWidthSection(
                     bandWidth = state.bandWidth,
@@ -158,7 +183,7 @@ fun ResultScreenContent(
                     onBandWidthSelected = onBandWidthSelected
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 ResultNote()
 
@@ -181,8 +206,8 @@ fun ResultScreenContent(
                 },
                 onSaveClick = onSaveClick,
                 modifier = Modifier
-                    .padding(horizontal = 22.dp)
-                    .padding(bottom = 24.dp)
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 32.dp)
             )
         }
     }

@@ -122,7 +122,4 @@ sealed interface Route {
 
     @Serializable
     data object About : Route
-
-    @Serializable
-    data class Placeholder(val title: String) : Route
 }

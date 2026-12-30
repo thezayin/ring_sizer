@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.dynasty.ringsizer.core.analytics.domain.model.AnalyticsEvent
 import com.dynasty.ringsizer.core.analytics.domain.repository.Analytics
 import com.dynasty.ringsizer.core.common.sizing.RingSizingMath
+import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import com.dynasty.ringsizer.core.remoteconfig.domain.repository.RemoteConfig
 import com.dynasty.ringsizer.features.measure.domain.usecase.LastDiameterUseCase
 import com.dynasty.ringsizer.features.measure.domain.usecase.ObserveMeasureCalibrationUseCase
@@ -21,14 +22,12 @@ class MatchRingViewModel(
     private val observeCalibrationUseCase: ObserveMeasureCalibrationUseCase,
     private val lastDiameterUseCase: LastDiameterUseCase,
     private val remoteConfig: RemoteConfig,
+    private val preferencesRepository: PreferencesRepository,
     private val analytics: Analytics
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MatchRingState())
     val uiState = _uiState.asStateFlow()
-
-    private val _keypadError = MutableStateFlow<String?>(null)
-    val keypadError = _keypadError.asStateFlow()
 
     private var sliderLogged = false
     private var stepperLogged = false
@@ -74,26 +73,26 @@ class MatchRingViewModel(
             MatchRingEvents.HideUnlikelyDialog -> _uiState.update {
                 it.copy(showUnlikelyDialog = false)
             }
-            MatchRingEvents.ShowKeypad -> {
-                _keypadError.value = null
-                _uiState.update { it.copy(showKeypad = true) }
+            MatchRingEvents.ShowKeypad -> _uiState.update { it.copy(showKeypad = true) }
+            MatchRingEvents.HideKeypad -> _uiState.update { it.copy(showKeypad = false) }
+            is MatchRingEvents.KeypadConfirmed -> _uiState.update { state ->
+                state.copy(
+                    diameterMm = event.diameterMm.coerceIn(
+                        state.sizingConfig.sliderMinDiameterMm,
+                        state.sizingConfig.sliderMaxDiameterMm
+                    ),
+                    showKeypad = false
+                )
             }
-            MatchRingEvents.HideKeypad -> {
-                _keypadError.value = null
-                _uiState.update { it.copy(showKeypad = false) }
+
+            is MatchRingEvents.ScreenChangedDetected -> _uiState.update {
+                it.copy(
+                    showScreenChangedDialog = true,
+                    pendingDensityChange = event.newDensity
+                )
             }
-            is MatchRingEvents.KeypadConfirmed -> {
-                _keypadError.value = null
-                _uiState.update { state ->
-                    state.copy(
-                        diameterMm = event.diameterMm.coerceIn(
-                            state.sizingConfig.sliderMinDiameterMm,
-                            state.sizingConfig.sliderMaxDiameterMm
-                        ),
-                        showKeypad = false
-                    )
-                }
-            }
+            MatchRingEvents.ScreenChangedDismiss -> handleScreenChangedDismiss()
+            MatchRingEvents.ScreenChangedCalibrate -> handleScreenChangedCalibrate()
         }
     }
 
@@ -101,7 +100,7 @@ class MatchRingViewModel(
         analytics.logEvent(AnalyticsEvent.ScreenView("match_ring"))
     }
 
-    fun initialize(fallbackXdpi: Float) {
+    fun initialize(fallbackXdpi: Float, currentDensityDpi: Int) {
         if (_uiState.value.isInitialized) return
         viewModelScope.launch {
             val saved = runCatching { observeCalibrationUseCase().first() }.getOrNull()
@@ -118,6 +117,18 @@ class MatchRingViewModel(
                     sizingConfig = remoteConfig.sizingConfig.value
                 )
             )
+
+            if (saved != null && saved.isCalibrated && saved.screenDensityDpi > 0 &&
+                saved.screenDensityDpi != currentDensityDpi
+            ) {
+                val warned = runCatching {
+                    preferencesRepository.getScreenChangeWarnedDensity()
+                }.getOrDefault(0)
+                if (warned != currentDensityDpi) {
+                    analytics.logEvent(AnalyticsEvent.ScreenConfigChangedDetected)
+                    handleEvent(MatchRingEvents.ScreenChangedDetected(currentDensityDpi))
+                }
+            }
         }
     }
 
@@ -145,32 +156,13 @@ class MatchRingViewModel(
         handleEvent(MatchRingEvents.PinchZoom(zoomFactor))
     }
 
-    fun onKeypadOpen() {
-        handleEvent(MatchRingEvents.ShowKeypad)
-    }
-
-    fun onKeypadDismiss() {
-        handleEvent(MatchRingEvents.HideKeypad)
-    }
+    fun onKeypadOpen() = handleEvent(MatchRingEvents.ShowKeypad)
+    fun onKeypadDismiss() = handleEvent(MatchRingEvents.HideKeypad)
 
     fun onKeypadConfirm(value: String) {
-        val trimmed = value.trim()
-        val parsed = trimmed.toDoubleOrNull()
-        when {
-            trimmed.isEmpty() -> {
-                _keypadError.value = "Enter a diameter value"
-                return
-            }
-            parsed == null || parsed <= 0.0 -> {
-                _keypadError.value = "Enter a valid number greater than 0"
-                return
-            }
-        }
+        val parsed = value.toDoubleOrNull() ?: return
+        if (parsed <= 0.0) return
         handleEvent(MatchRingEvents.KeypadConfirmed(parsed))
-    }
-
-    fun clearKeypadError() {
-        _keypadError.value = null
     }
 
     fun onSeeResultClick(onProceed: (diameterMm: Double, isCalibrated: Boolean) -> Unit) {
@@ -199,6 +191,24 @@ class MatchRingViewModel(
         handleEvent(MatchRingEvents.HideUnlikelyDialog)
     }
 
+    fun onScreenChangedDismiss() = handleEvent(MatchRingEvents.ScreenChangedDismiss)
+    fun onScreenChangedCalibrate() = handleEvent(MatchRingEvents.ScreenChangedCalibrate)
+
+    private fun handleScreenChangedDismiss() {
+        val density = _uiState.value.pendingDensityChange
+        viewModelScope.launch {
+            runCatching { preferencesRepository.setScreenChangeWarnedDensity(density) }
+                .onFailure { e ->
+                    Timber.tag("MatchRingVM").w(e, "Failed to store warned density")
+                }
+        }
+        _uiState.update { it.copy(showScreenChangedDialog = false, pendingDensityChange = 0) }
+    }
+
+    private fun handleScreenChangedCalibrate() {
+        _uiState.update { it.copy(showScreenChangedDialog = false, pendingDensityChange = 0) }
+    }
+
     private fun proceed(onProceed: (diameterMm: Double, isCalibrated: Boolean) -> Unit) {
         val state = _uiState.value
         analytics.logEvent(
@@ -211,7 +221,7 @@ class MatchRingViewModel(
         viewModelScope.launch {
             runCatching { lastDiameterUseCase.save(state.diameterMm) }
                 .onFailure { e ->
-                    Timber.tag("MatchRingViewModel").w(e, "Failed to persist last diameter")
+                    Timber.tag("MatchRingVM").w(e, "Failed to persist last diameter")
                 }
         }
         onProceed(state.diameterMm, state.isCalibrated)

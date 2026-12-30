@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dynasty.ringsizer.core.analytics.domain.model.AnalyticsEvent
 import com.dynasty.ringsizer.core.analytics.domain.repository.Analytics
+import com.dynasty.ringsizer.core.datastore.domain.repository.PreferencesRepository
 import com.dynasty.ringsizer.core.remoteconfig.domain.repository.RemoteConfig
 import com.dynasty.ringsizer.features.measure.domain.usecase.ObserveMeasureCalibrationUseCase
 import com.dynasty.ringsizer.features.measure.domain.usecase.SkipPaperStripStepsUseCase
@@ -20,6 +21,7 @@ class PaperStripViewModel(
     private val observeCalibrationUseCase: ObserveMeasureCalibrationUseCase,
     private val skipPaperStripStepsUseCase: SkipPaperStripStepsUseCase,
     private val remoteConfig: RemoteConfig,
+    private val preferencesRepository: PreferencesRepository,
     private val analytics: Analytics
 ) : ViewModel() {
 
@@ -52,7 +54,6 @@ class PaperStripViewModel(
             is PaperStripEvents.DontShowStepsChanged -> _uiState.update {
                 it.copy(dontShowStepsAgain = event.checked)
             }
-
             is PaperStripEvents.SkipStepsLoaded -> _uiState.update {
                 it.copy(dontShowStepsAgain = event.skip)
             }
@@ -63,6 +64,15 @@ class PaperStripViewModel(
             PaperStripEvents.HideUnlikelyDialog -> _uiState.update {
                 it.copy(showUnlikelyDialog = false)
             }
+
+            is PaperStripEvents.ScreenChangedDetected -> _uiState.update {
+                it.copy(
+                    showScreenChangedDialog = true,
+                    pendingDensityChange = event.newDensity
+                )
+            }
+            PaperStripEvents.ScreenChangedDismiss -> handleScreenChangedDismiss()
+            PaperStripEvents.ScreenChangedCalibrate -> handleScreenChangedCalibrate()
         }
     }
 
@@ -82,12 +92,13 @@ class PaperStripViewModel(
         analytics.logEvent(AnalyticsEvent.StripStepsCompleted)
     }
 
-    fun initialize(fallbackYdpi: Float) {
+    fun initialize(fallbackYdpi: Float, currentDensityDpi: Int) {
         if (_uiState.value.isInitialized) return
         viewModelScope.launch {
             val saved = runCatching { observeCalibrationUseCase().first() }.getOrNull()
             val fallbackPxPerMm = (fallbackYdpi / 25.4f).toDouble().coerceAtLeast(1.0)
             val effectivePxPerMm = saved?.pxPerMm?.takeIf { it > 0.0 } ?: fallbackPxPerMm
+
             handleEvent(
                 PaperStripEvents.CalibrationLoaded(
                     pxPerMm = effectivePxPerMm,
@@ -95,6 +106,18 @@ class PaperStripViewModel(
                     sizingConfig = remoteConfig.sizingConfig.value
                 )
             )
+
+            if (saved != null && saved.isCalibrated && saved.screenDensityDpi > 0 &&
+                saved.screenDensityDpi != currentDensityDpi
+            ) {
+                val warned = runCatching {
+                    preferencesRepository.getScreenChangeWarnedDensity()
+                }.getOrDefault(0)
+                if (warned != currentDensityDpi) {
+                    analytics.logEvent(AnalyticsEvent.ScreenConfigChangedDetected)
+                    handleEvent(PaperStripEvents.ScreenChangedDetected(currentDensityDpi))
+                }
+            }
         }
     }
 
@@ -111,18 +134,12 @@ class PaperStripViewModel(
     }
 
     fun onCircumferenceChanged(circumferenceMm: Double) {
-        if (!sliderLogged) {
-            sliderLogged = true
-            analytics.logEvent(AnalyticsEvent.MeasureStripAdjusted(adjustMethod = "slider"))
-        }
+        if (!sliderLogged) sliderLogged = true
         handleEvent(PaperStripEvents.CircumferenceChanged(circumferenceMm))
     }
 
     fun onStep(deltaMm: Double) {
-        if (!stepperLogged) {
-            stepperLogged = true
-            analytics.logEvent(AnalyticsEvent.MeasureStripAdjusted(adjustMethod = "stepper"))
-        }
+        if (!stepperLogged) stepperLogged = true
         handleEvent(PaperStripEvents.CircumferenceChanged(_uiState.value.circumferenceMm + deltaMm))
     }
 
@@ -161,6 +178,24 @@ class PaperStripViewModel(
     fun onDismissUnlikelyDialog() {
         analytics.logEvent(AnalyticsEvent.UnlikelyReadingAction(action = "measure_again"))
         handleEvent(PaperStripEvents.HideUnlikelyDialog)
+    }
+
+    fun onScreenChangedDismiss() = handleEvent(PaperStripEvents.ScreenChangedDismiss)
+    fun onScreenChangedCalibrate() = handleEvent(PaperStripEvents.ScreenChangedCalibrate)
+
+    private fun handleScreenChangedDismiss() {
+        val density = _uiState.value.pendingDensityChange
+        viewModelScope.launch {
+            runCatching { preferencesRepository.setScreenChangeWarnedDensity(density) }
+                .onFailure { e ->
+                    Timber.tag("PaperStripVM").w(e, "Failed to store warned density")
+                }
+        }
+        _uiState.update { it.copy(showScreenChangedDialog = false, pendingDensityChange = 0) }
+    }
+
+    private fun handleScreenChangedCalibrate() {
+        _uiState.update { it.copy(showScreenChangedDialog = false, pendingDensityChange = 0) }
     }
 
     private fun proceed(onProceed: (diameterMm: Double, isCalibrated: Boolean) -> Unit) {
